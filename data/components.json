@@ -1,0 +1,1460 @@
+{
+  "categories": [
+    {
+      "id": "prototyping-connections",
+      "number": 1,
+      "title": "1. Prototyping & Connections",
+      "description": "Tools for building, testing, and connecting electronic circuits without permanent soldering.",
+      "components": [
+        {
+          "id": "mini-breadboard",
+          "name": "Mini Breadboard",
+          "categoryId": "prototyping-connections",
+          "categoryName": "1. Prototyping & Connections",
+          "shortIntro": "A reusable solderless prototyping board with hidden metal spring clips that let you insert and connect electronic components quickly.",
+          "whatIsIt": "A Mini Breadboard (commonly 170-point or 400-point) is a plastic grid filled with tiny socket holes. Beneath each group of holes lies a spring-loaded metal contact strip that electrically joins component leads and jumper wires without soldering.",
+          "howItWorks": "When you push a component leg or jumper wire pin into a breadboard hole, two spring-metal jaws grip the metal lead firmly. All holes that share the same hidden metal strip become electrically connected, allowing current to flow between any leads inserted into that same row segment.",
+          "internalStructure": {
+            "summary": "A standard Mini Breadboard has a central ravine (channel) separating two halves of 5-hole vertical terminal strips (a-b-c-d-e on one side, f-g-h-i-j on the other). Larger mini boards (400-point) also include outer '+' and '-' horizontal power rails along the top and bottom edges; compact 170-point boards contain only the 5-hole terminal strips.",
+            "specs": [
+              { "label": "Hole Pitch (Spacing)", "value": "2.54 mm (0.1 inch) standard DIP spacing" },
+              { "label": "Terminal Strips", "value": "5 connected holes per half-row (a-e and f-j), isolated across the center gap" },
+              { "label": "Power Rails (400-pt)", "value": "Long horizontal '+' (red) and '-' (blue) buses along edges if present" },
+              { "label": "Recommended Wire Gauge", "value": "22 AWG solid-core or standard jumper pins" }
+            ]
+          },
+          "practicalApplications": [
+            "Building and testing temporary circuits before soldering onto a PCB.",
+            "Connecting an LED and current-limiting 1kΩ resistor in series cleanly.",
+            "Experimenting with sensors, switches, and transistor switching stages."
+          ],
+          "realLifeExamples": [
+            "Classroom science kits and robotics workshops.",
+            "Hardware engineers prototyping sensor interfaces before manufacturing.",
+            "Debugging component values (such as swapping resistors to adjust LED brightness)."
+          ],
+          "howToConnect": [
+            "Identify the 5-hole rows: holes in the same 5-hole group (for example, 5a, 5b, 5c, 5d, 5e) are connected internally.",
+            "Never push both legs of a two-pin component (like a resistor or LED) into the SAME 5-hole group, or it will be short-circuited.",
+            "Place components across the center gap or across two different numbered rows (for example, Row 5 and Row 8).",
+            "Example LED + Resistor wiring: connect battery '+' to Row 2; place a 1kΩ resistor from Row 2 to Row 5; insert the LED Anode (+) in Row 5 and Cathode (-) in Row 8; connect Row 8 back to battery '-'."
+          ],
+          "circuitDiagram": {
+            "diagramType": "breadboard-led-demo",
+            "caption": "Labelled Mini Breadboard internal strip connections with a 3V battery, 1kΩ resistor, and Red LED.",
+            "notes": "Notice how Row 5 joins one resistor leg to the LED Anode (+), while the center channel keeps the left and right halves separated."
+          },
+          "advantages": [
+            "Requires zero soldering—components can be reused dozens of times.",
+            "Quick to modify when testing different resistor or sensor arrangements.",
+            "Keeps fragile component leads organized and mechanically supported."
+          ],
+          "limitations": [
+            "Not suitable for high currents (above ~1A) or high-voltage mains electricity.",
+            "Spring contacts can wear out if oversized thick wires are forced into holes.",
+            "Long jumper loops can create stray capacitance in high-frequency RF circuits."
+          ],
+          "safetyPrecautions": [
+            "Use only low-voltage DC power (such as 1.5V–3V battery holders) on a breadboard.",
+            "Never force thick bare wire or bent pins into holes, as this damages the internal metal clips.",
+            "Double-check that power '+' and '-' rails are never bridged directly to prevent battery short circuits."
+          ],
+          "beginnerExperiment": {
+            "title": "Test Breadboard Row Connectivity with a Red LED",
+            "steps": [
+              "Connect a Double 3V Cell Holder '+' wire to Row 2 on the breadboard.",
+              "Insert a 1kΩ resistor between Row 2 and Row 5.",
+              "Insert a Red LED with its longer Anode (+) leg in Row 5 and shorter Cathode (-) leg in Row 8.",
+              "Connect Row 8 back to the battery '-' wire."
+            ],
+            "expectedResult": "The Red LED lights up steadily, demonstrating how the hidden 5-hole metal strips connect the resistor and LED in series."
+          },
+          "relatedComponents": ["jumper-wires-mm", "red-led", "resistor-1k", "battery-holder-3v"]
+        },
+        {
+          "id": "jumper-wires-mm",
+          "name": "Jumper Wires (Male-to-Male)",
+          "categoryId": "prototyping-connections",
+          "categoryName": "1. Prototyping & Connections",
+          "shortIntro": "Flexible insulated wires with rigid metal pins on both ends, specifically designed to plug directly into breadboard holes and female headers.",
+          "whatIsIt": "Male-to-Male (M-M) jumper wires have solid cylindrical pin connectors at both ends inside plastic housings. They bridge connections between two points on a breadboard or between a breadboard and female socket headers.",
+          "howItWorks": "Inside the colored PVC insulation is a multi-strand or solid copper conductor crimped to two metal pins. Pushing each pin into a socket completes a low-resistance electrical path.",
+          "internalStructure": {
+            "summary": "Two male 0.64 mm square/round pins crimped onto stranded copper wire with strain-relief plastic sleeves (Dupont-style housings).",
+            "specs": [
+              { "label": "Connector Ends", "value": "Male pin on both ends (fits 2.54 mm breadboard sockets)" },
+              { "label": "Typical Rating", "value": "Low-voltage DC signals and small loads (under ~1A)" },
+              { "label": "Color Coding", "value": "Assorted colors (commonly Red for '+', Black/Blue for '-', others for signals)" }
+            ]
+          },
+          "practicalApplications": [
+            "Routing power from breadboard rails to component rows.",
+            "Bridging across the center gap of a mini breadboard.",
+            "Connecting breadboard rows to female pin headers on modules."
+          ],
+          "realLifeExamples": [
+            "Student breadboard prototypes and microcontroller labs.",
+            "Quick benchtop test harnesses for low-power sensors."
+          ],
+          "howToConnect": [
+            "Hold the plastic grip (not the thin wire) when inserting or removing the pin.",
+            "Push the pin straight down into a breadboard hole until it seats firmly.",
+            "Use consistent colors (Red for positive '+', Black/Dark for negative '-') to avoid wiring mistakes."
+          ],
+          "circuitDiagram": {
+            "diagramType": "jumper-mm-demo",
+            "caption": "Male-to-Male jumper wires bridging breadboard rows to complete a 3V LED circuit.",
+            "notes": "Keep jumper wires tidy and flat where possible so you can clearly trace every node."
+          },
+          "advantages": [
+            "Plug-and-play insertion into breadboards without stripping insulation.",
+            "Color-coded insulation makes tracing '+' and '-' paths easy."
+          ],
+          "limitations": [
+            "Cannot plug directly onto male header pins (use Male-to-Female or Female-to-Female instead).",
+            "Thin internal strands have higher resistance than thick power wires; avoid heavy motor currents for long runs."
+          ],
+          "safetyPrecautions": [
+            "Pull by the plastic connector housing, never yank the flexible wire, to prevent internal wire breakage.",
+            "Inspect pins for bends before inserting into breadboard holes."
+          ],
+          "beginnerExperiment": {
+            "title": "Bridge Power Across the Breadboard Center Gap",
+            "steps": [
+              "Insert one end of a red Male-to-Male wire into Row 3 (left side of the center gap).",
+              "Insert the other end into Row 3 (right side of the center gap).",
+              "Use an LED and 1kΩ resistor across the bridged path to verify electrical continuity."
+            ],
+            "expectedResult": "Current crosses the center channel through the jumper wire, lighting the LED."
+          },
+          "relatedComponents": ["mini-breadboard", "jumper-wires-mf", "jumper-wires-ff", "hookup-wires"]
+        },
+        {
+          "id": "jumper-wires-mf",
+          "name": "Jumper Wires (Male-to-Female)",
+          "categoryId": "prototyping-connections",
+          "categoryName": "1. Prototyping & Connections",
+          "shortIntro": "Adapter jumper cables featuring a protruding pin on one end and a recessed socket on the other to connect male pins to a breadboard.",
+          "whatIsIt": "Male-to-Female (M-F) jumper wires bridge components or sensor modules that have protruding male header pins (or thick legs) to breadboard holes.",
+          "howItWorks": "The female socket slides snugly over a male header pin or component terminal, while the male pin plugs directly into a breadboard row.",
+          "internalStructure": {
+            "summary": "One end contains a recessed spring-contact female receptacle (2.54 mm pitch); the opposite end has a rigid male pin.",
+            "specs": [
+              { "label": "End A", "value": "Male pin (2.54 mm)" },
+              { "label": "End B", "value": "Female receptacle socket (2.54 mm)" },
+              { "label": "Primary Role", "value": "Interfacing pin-header sensor modules to breadboards" }
+            ]
+          },
+          "practicalApplications": [
+            "Connecting a touch sensor breakout module's male pins to a mini breadboard.",
+            "Extending LED or buzzer leads safely onto a breadboard.",
+            "Adapting battery or switch pins into breadboard rows."
+          ],
+          "realLifeExamples": [
+            "Sensor breakout boards wired to educational test boards.",
+            "Logic analyzer test leads."
+          ],
+          "howToConnect": [
+            "Slide the female socket firmly onto the component's male header pin.",
+            "Plug the male pin into the target breadboard row.",
+            "Confirm adjacent female housings do not touch bare metal leads."
+          ],
+          "circuitDiagram": {
+            "diagramType": "jumper-mf-demo",
+            "caption": "Male-to-Female jumper wires connecting a 3-pin sensor module to a Mini Breadboard.",
+            "notes": "Verify sensor pin labels on the PCB before matching wire colors."
+          },
+          "advantages": [
+            "Eliminates loose twisted wires when connecting pin-header sensors.",
+            "Allows modules to sit comfortably beside the breadboard."
+          ],
+          "limitations": [
+            "Female sockets can loosen after many insertion cycles.",
+            "Not designed for bare thick motor tabs—alligator clips work better for flat motor tabs."
+          ],
+          "safetyPrecautions": [
+            "Disconnect battery power before attaching or moving female sockets on multi-pin sensors to avoid accidentally shorting adjacent pins."
+          ],
+          "beginnerExperiment": {
+            "title": "Extend an LED Off the Breadboard",
+            "steps": [
+              "Slide two Male-to-Female sockets onto the Anode (+) and Cathode (-) legs of an LED (check orientation carefully).",
+              "Plug the male ends into a breadboard circuit with a 1kΩ resistor and 3V battery holder."
+            ],
+            "expectedResult": "The LED works remotely like a panel indicator lamp while powered from the breadboard."
+          },
+          "relatedComponents": ["jumper-wires-mm", "jumper-wires-ff", "touch-sensor-chip", "mini-breadboard"]
+        },
+        {
+          "id": "jumper-wires-ff",
+          "name": "Jumper Wires (Female-to-Female)",
+          "categoryId": "prototyping-connections",
+          "categoryName": "1. Prototyping & Connections",
+          "shortIntro": "Insulated jumper cables with socket receptacles on both ends for connecting two male pins directly together without a breadboard.",
+          "whatIsIt": "Female-to-Female (F-F) jumper wires have 2.54 mm socket connectors on both ends. They join male pins on switches, sensors, or battery headers directly to each other.",
+          "howItWorks": "Each end contains an internal spring metal sleeve that grips a male pin, providing a continuous insulated wire path between two male terminals.",
+          "internalStructure": {
+            "summary": "Stranded copper conductor terminated with two 2.54 mm female crimp receptacles in plastic housings.",
+            "specs": [
+              { "label": "Connector Ends", "value": "Female receptacle on both ends" },
+              { "label": "Pitch", "value": "2.54 mm standard header pitch" }
+            ]
+          },
+          "practicalApplications": [
+            "Connecting a sensor module output pin directly to a buzzer or LED pin.",
+            "Linking two circuit boards that use male header pins.",
+            "Quick point-to-point connections for compact prototypes."
+          ],
+          "realLifeExamples": [
+            "Internal wiring inside robotics chassis.",
+            "Connecting display or sensor modules directly to controller pins."
+          ],
+          "howToConnect": [
+            "Align each female socket straight over a male pin and press gently until seated.",
+            "If you need to plug into a breadboard, insert a short Male-to-Male header pin or use an M-F wire."
+          ],
+          "circuitDiagram": {
+            "diagramType": "jumper-ff-demo",
+            "caption": "Female-to-Female jumper wires linking two pin-header devices directly.",
+            "notes": "Ideal for point-to-point connections between male pins when a breadboard is not needed."
+          },
+          "advantages": [
+            "Clean insulated connection between two male pins.",
+            "Prevents accidental shorts compared to twisting bare wires around pins."
+          ],
+          "limitations": [
+            "Cannot plug directly into breadboard holes without a male adapter pin.",
+            "Loose fit on very thin component leads unless secured."
+          ],
+          "safetyPrecautions": [
+            "Verify pin labels before pushing female connectors onto power and ground pins."
+          ],
+          "beginnerExperiment": {
+            "title": "Direct Pin-to-Pin Indicator Link",
+            "steps": [
+              "Use Female-to-Female wires to connect the male pins of a Rocker Switch in series with an LED/resistor module or test pins.",
+              "Toggle the switch to verify clean switching."
+            ],
+            "expectedResult": "The circuit turns cleanly ON and OFF without needing a breadboard."
+          },
+          "relatedComponents": ["jumper-wires-mf", "jumper-wires-mm", "rocker-switch", "touch-sensor-chip"]
+        },
+        {
+          "id": "hookup-wires",
+          "name": "10cm Hookup Wires",
+          "categoryId": "prototyping-connections",
+          "categoryName": "1. Prototyping & Connections",
+          "shortIntro": "Short 10 cm lengths of insulated copper wire with stripped bare ends for custom breadboard routing, switches, motors, and bulb holders.",
+          "whatIsIt": "10cm Hookup Wires are pre-cut insulated wires (solid-core or tinned stranded) with stripped metal tips. Unlike pin-terminated jumper wires, their bare ends can wrap through motor tabs, screw terminals, or insert into breadboard holes.",
+          "howItWorks": "The central copper wire conducts electric current with very low resistance, while the colored outer plastic jacket prevents unintended contact with nearby conductors.",
+          "internalStructure": {
+            "summary": "Copper conductor core surrounded by flexible PVC insulation, stripped ~5–8 mm at each end.",
+            "specs": [
+              { "label": "Length", "value": "10 cm (approx. 4 inches)" },
+              { "label": "Conductor", "value": "Copper (solid or tinned stranded)" },
+              { "label": "Insulation", "value": "Color-coded PVC jacket" }
+            ]
+          },
+          "practicalApplications": [
+            "Wiring a 130 DC motor or Bulb Holder where jumper sockets do not fit.",
+            "Connecting battery holder leads to switches and breadboards.",
+            "Creating custom-length neat connections in projects."
+          ],
+          "realLifeExamples": [
+            "Battery compartment wiring inside flashlights and toys.",
+            "Internal point-to-point wiring in school science models."
+          ],
+          "howToConnect": [
+            "For screw terminals (like a Bulb Holder): loosen the screw, hook the stripped copper clockwise under the washer, and tighten.",
+            "For motor solder lugs: thread the stripped end through the tiny hole in the brass tab and twist neatly so no stray whiskers stick out.",
+            "If stranded wire frays, twist the strands tightly together before inserting into a terminal."
+          ],
+          "circuitDiagram": {
+            "diagramType": "hookup-wire-demo",
+            "caption": "10cm Hookup Wires connecting a 1.5V Cell Holder, Rocker Switch, and Bulb Holder.",
+            "notes": "Ensure no stray copper strands touch adjacent metal tabs to avoid short circuits."
+          },
+          "advantages": [
+            "Fits screw terminals, motor lugs, and alligator clips easily.",
+            "Can handle slightly higher DC currents (like 130 DC motors and bulbs) more reliably than thin signal jumpers."
+          ],
+          "limitations": [
+            "Stranded hookup wire can be difficult to push into tight breadboard holes unless tinned.",
+            "Twisted bare connections can loosen if bumped."
+          ],
+          "safetyPrecautions": [
+            "Keep stripped ends short (~6 mm) so exposed copper cannot touch nearby metal parts.",
+            "Never use hookup wires from beginner kits on household AC mains."
+          ],
+          "beginnerExperiment": {
+            "title": "Wire a Simple Bulb Holder Loop",
+            "steps": [
+              "Connect one 10cm red hookup wire from the Single 1.5V Cell Holder '+' lead to one terminal of the Bulb Holder.",
+              "Connect a black 10cm hookup wire from the other Bulb Holder terminal back to the cell holder '-' lead."
+            ],
+            "expectedResult": "The 1.5V DC bulb illuminates brightly."
+          },
+          "relatedComponents": ["alligator-clips", "bulb-holder", "dc-motor-130", "battery-holder-1v5"]
+        },
+        {
+          "id": "alligator-clips",
+          "name": "Alligator Clips",
+          "categoryId": "prototyping-connections",
+          "categoryName": "1. Prototyping & Connections",
+          "shortIntro": "Spring-loaded toothed metal jaws covered by insulated sleeves, mounted on test leads for instant hands-free gripping.",
+          "whatIsIt": "Alligator (crocodile) clips are spring-loaded metal clamps that bite securely onto bare wires, battery tabs, motor lugs, paperclips, or electromagnet coil ends for quick testing.",
+          "howItWorks": "Squeezing the insulated rubber boot opens the metal jaws. Releasing it lets the internal spring press the serrated jaws tightly onto a conductor, creating a firm mechanical and electrical contact.",
+          "internalStructure": {
+            "summary": "Two hinged plated-steel or copper jaws joined by a coil spring, crimped/soldered to a flexible test wire and covered with a colored insulating boot.",
+            "specs": [
+              { "label": "Mechanism", "value": "Spring-loaded serrated jaws" },
+              { "label": "Insulation", "value": "Protective rubber/PVC boot (red, black, etc.)" },
+              { "label": "Best For", "value": "Quick temporary clamping to tabs, nails, paperclips, and wire ends" }
+            ]
+          },
+          "practicalApplications": [
+            "Testing continuity across wires, switches, and bulbs.",
+            "Clamping onto the scraped ends of enamelled copper wire in an electromagnet.",
+            "Quickly hooking up a 130 DC motor without soldering."
+          ],
+          "realLifeExamples": [
+            "Benchtop multimeter test leads and battery chargers.",
+            "Jumper cables (large-scale version) and laboratory test rigs."
+          ],
+          "howToConnect": [
+            "Squeeze the rear plastic sleeve to open the jaws.",
+            "Clamp directly onto a bare metal terminal, wire tip, or switch tab.",
+            "Verify the bare metal jaw of one clip never touches the metal jaw of the opposite polarity clip."
+          ],
+          "circuitDiagram": {
+            "diagramType": "alligator-clip-demo",
+            "caption": "Alligator clip test leads clamping onto a 130 DC motor and a 1.5V battery cell.",
+            "notes": "Keep red and black clip jaws separated so they cannot snap together and short-circuit the battery."
+          },
+          "advantages": [
+            "Fastest way to make strong temporary connections to awkward shapes (motors, copper coils, paperclips).",
+            "Completely reusable and hands-free."
+          ],
+          "limitations": [
+            "Too bulky to insert directly into breadboard holes.",
+            "Exposed metal tips at the jaws can short-circuit if two clips touch each other."
+          ],
+          "safetyPrecautions": [
+            "Never allow red ('+') and black ('-') alligator jaws to touch each other while connected to a battery.",
+            "Disconnect alligator clips immediately after brief electromagnet tests to prevent coil overheating."
+          ],
+          "beginnerExperiment": {
+            "title": "Build a 10-Second Wire Continuity Tester",
+            "steps": [
+              "Connect a 3V battery holder '+' to a 1kΩ resistor and Red LED using alligator clips.",
+              "Leave two alligator clip ends free as test probes.",
+              "Clamp the two probes onto both ends of an unknown wire or paperclip."
+            ],
+            "expectedResult": "If the wire or metal object conducts electricity continuously, the LED lights up."
+          },
+          "relatedComponents": ["hookup-wires", "dc-motor-130", "copper-wire", "paperclips"]
+        }
+      ]
+    },
+    {
+      "id": "switching-sound",
+      "number": 2,
+      "title": "2. Switching & Sound",
+      "description": "Mechanical control switches and acoustic sound transducers for user interaction and alerts.",
+      "components": [
+        {
+          "id": "rocker-switch",
+          "name": "Rocker Switch",
+          "categoryId": "switching-sound",
+          "categoryName": "2. Switching & Sound",
+          "shortIntro": "A mechanical toggle switch that rocks back and forth between ON ('I') and OFF ('O') positions to open or close a circuit.",
+          "whatIsIt": "A Rocker Switch is a latching mechanical switch. Pressing one side tilts an internal seesaw lever to press two metal contacts together (closed/ON); pressing the other side separates them (open/OFF).",
+          "howItWorks": "Most kit rocker switches are SPST (Single Pole Single Throw) with 2 terminals (or SPDT with 3 terminals). In an SPST switch, the two pins are isolated when OFF and bridged by a copper contact bar when ON.",
+          "internalStructure": {
+            "summary": "Plastic housing with a pivoted actuator ('I' / 'O' markings), spring-loaded plunger, and stationary/moving brass contacts. If your switch has 2 pins, wire both pins in series with the load. If it has 3 pins, verify with a continuity test which outer pin connects to the center common pin.",
+            "specs": [
+              { "label": "Common Type", "value": "2-pin SPST (On-Off) or 3-pin SPDT" },
+              { "label": "Polarity", "value": "Non-polarized (mechanical metal contact)" },
+              { "label": "Markings", "value": "'I' = Closed (ON), 'O' = Open (OFF)" }
+            ]
+          },
+          "practicalApplications": [
+            "Main power switch for battery-powered lanterns, fans, and alarms.",
+            "Controlling motor or LED circuits safely without unplugging wires."
+          ],
+          "realLifeExamples": [
+            "Power strips, desk lamps, hair dryers, and computer power supplies."
+          ],
+          "howToConnect": [
+            "Always wire a switch IN SERIES with your power source and load (never directly across battery '+' and '-', which would create a short circuit when switched ON!).",
+            "Connect battery '+' to Switch Terminal 1, and Switch Terminal 2 to the load (resistor+LED, bulb, or motor)."
+          ],
+          "circuitDiagram": {
+            "diagramType": "rocker-switch-demo",
+            "caption": "Rocker Switch wired safely in series between a 3V battery and a resistor + LED.",
+            "notes": "Correct series wiring breaks the loop cleanly when OFF. Never connect a switch directly across '+' and '-'."
+          },
+          "advantages": [
+            "Clear visual ON/OFF state.",
+            "Zero standby power consumption when OFF.",
+            "Easy for beginners to operate."
+          ],
+          "limitations": [
+            "Must be pressed manually (unlike electronic transistor or sensor switches).",
+            "Can exhibit slight mechanical 'contact bounce' for a few milliseconds in digital circuits."
+          ],
+          "safetyPrecautions": [
+            "NEVER connect a switch directly between battery '+' and '-' without a load—switching it ON causes an immediate short circuit!",
+            "Use low-voltage batteries only; do not wire hobby switches to household mains."
+          ],
+          "beginnerExperiment": {
+            "title": "Add a Master Power Switch to an LED Circuit",
+            "steps": [
+              "Wire a 3V battery '+' to Pin 1 of the Rocker Switch.",
+              "Wire Pin 2 of the Rocker Switch to a 1kΩ resistor and Red LED.",
+              "Connect the LED Cathode (-) to battery '-'."
+            ],
+            "expectedResult": "Flipping the rocker to 'I' turns the LED ON; flipping to 'O' turns it OFF."
+          },
+          "relatedComponents": ["piezo-buzzer", "battery-holder-3v", "red-led", "dc-motor-130"]
+        },
+        {
+          "id": "piezo-buzzer",
+          "name": "Piezo Buzzer",
+          "categoryId": "switching-sound",
+          "categoryName": "2. Switching & Sound",
+          "shortIntro": "A compact sound-producing component that converts electrical signals into audible beeps or tones using the piezoelectric effect.",
+          "whatIsIt": "A Piezo Buzzer contains a thin piezoelectric ceramic disc bonded to a brass plate inside a resonant plastic chamber. Applying electricity flexes the disc to create sound waves.",
+          "howItWorks": "There are TWO distinct types of piezo buzzers in beginner kits—knowing which one you have is essential! An ACTIVE piezo buzzer has a built-in oscillator circuit inside and produces a continuous beep when plain DC voltage (typically 3V–5V) is applied with correct polarity. A PASSIVE piezo buzzer has NO internal oscillator; applying plain DC only produces a single faint 'click'—it requires an alternating/square-wave signal (like a 1–4 kHz pulse) to play tones.",
+          "internalStructure": {
+            "summary": "Check the underside and top sticker of your buzzer: Active buzzers usually have a '+' polarity sticker on top and a black epoxy-sealed bottom. Passive buzzers often show a green circuit board or exposed silver solder pads underneath and have no oscillator IC.",
+            "specs": [
+              { "label": "Types", "value": "Active (built-in oscillator, DC-driven) vs Passive (needs AC/PWM signal)" },
+              { "label": "Typical Operating Voltage", "value": "3V–5V DC (for standard active 5V/3V buzzers)" },
+              { "label": "Polarity (Active)", "value": "Longer pin / '+' mark = Positive; shorter pin = Negative (-)" }
+            ]
+          },
+          "practicalApplications": [
+            "Door-open warnings and light-activated security alarms.",
+            "Continuity tester audible beepers.",
+            "Touch-activated alert buttons."
+          ],
+          "realLifeExamples": [
+            "Microwave oven beeps, smoke detectors, digital watches, and reversing sensors."
+          ],
+          "howToConnect": [
+            "First identify whether your buzzer is Active or Passive (test briefly across a 3V Double Cell Holder: continuous beep = Active; single tiny click = Passive).",
+            "For an Active buzzer: connect '+' (longer leg / '+' mark) to battery '+' and '-' to battery '-' (typically via a switch or sensor).",
+            "For a Passive buzzer: it must be driven by an oscillating circuit (such as a microcontroller PWM pin or astable oscillator) rather than straight DC."
+          ],
+          "circuitDiagram": {
+            "diagramType": "piezo-buzzer-demo",
+            "caption": "Active Piezo Buzzer wired with a Rocker Switch and 3V battery (plus Active vs Passive comparison).",
+            "notes": "Active buzzers are polarized (+ and -) and beep on DC. Passive buzzers require an oscillating waveform."
+          },
+          "advantages": [
+            "Very low power consumption (often 10–30 mA) compared to speakers.",
+            "Loud, clear alert tone from a tiny lightweight package."
+          ],
+          "limitations": [
+            "Active buzzers can only play one fixed pitch.",
+            "Passive buzzers will NOT beep continuously on a simple DC battery circuit."
+          ],
+          "safetyPrecautions": [
+            "Observe '+' and '-' polarity on active buzzers—reverse polarity can damage the internal transistor oscillator.",
+            "Avoid holding a loud buzzer directly next to your ear."
+          ],
+          "beginnerExperiment": {
+            "title": "Identify Your Buzzer Type (Active vs Passive)",
+            "steps": [
+              "Inspect the top of the buzzer for a '+' mark and check the bottom (sealed black epoxy vs green PCB).",
+              "Touch the '+' leg to 3V battery '+' and '-' leg to battery '-' through a Rocker Switch."
+            ],
+            "expectedResult": "If it emits a steady tone, it is an Active DC Buzzer. If you hear only a quiet click when connecting/disconnecting, it is a Passive Buzzer."
+          },
+          "relatedComponents": ["rocker-switch", "battery-holder-3v", "touch-sensor-chip", "ldr-sensor"]
+        }
+      ]
+    },
+    {
+      "id": "leds-resistors",
+      "number": 3,
+      "title": "3. LEDs & Resistors",
+      "description": "Light-emitting semiconductor diodes and current-limiting resistors for safe visual indication.",
+      "components": [
+        {
+          "id": "red-led",
+          "name": "Red LED",
+          "categoryId": "leds-resistors",
+          "categoryName": "3. LEDs & Resistors",
+          "shortIntro": "A red Light-Emitting Diode that emits bright red light when forward-biased with proper current limiting.",
+          "whatIsIt": "A Red LED (Light-Emitting Diode) is a polarized semiconductor diode. Unlike an ordinary incandescent bulb, it allows current to flow easily in only one direction—from Anode (+) to Cathode (-)—and releases energy as red photons.",
+          "howItWorks": "When a positive voltage exceeding the diode's forward voltage (~1.8V to 2.2V for standard red LEDs) is applied to the Anode relative to the Cathode, electrons and holes recombine across the P-N semiconductor junction and emit red light. Because an LED's resistance drops sharply once conducting, a series resistor is essential to limit current safely.",
+          "internalStructure": {
+            "summary": "Inside the clear or red epoxy dome sits a tiny semiconductor die in a reflective cup (Cathode) connected by a microscopic gold bond wire to the Anode post. Externally: Longer leg = Anode (+); Shorter leg & flat rim on plastic base = Cathode (-).",
+            "specs": [
+              { "label": "Typical Forward Voltage (Vf)", "value": "~1.8 V – 2.2 V" },
+              { "label": "Recommended Forward Current", "value": "5 mA – 20 mA (visible even at 1–2 mA)" },
+              { "label": "Anode (+)", "value": "Longer lead, smaller internal flag" },
+              { "label": "Cathode (-)", "value": "Shorter lead, flat edge on epoxy rim, larger cup" }
+            ]
+          },
+          "practicalApplications": [
+            "Power-ON and polarity indicators.",
+            "Traffic light red 'STOP' signal models.",
+            "Warning alerts and continuity testers."
+          ],
+          "realLifeExamples": [
+            "TV standby indicators, brake lights, emergency exit signs, and router status LEDs."
+          ],
+          "howToConnect": [
+            "Note that a single 1.5V cell is usually BELOW a Red LED's ~1.8–2.2V forward threshold—use a 3V Double Cell Holder!",
+            "Always place a current-limiting resistor (such as your kit's 1kΩ resistor) in series with the LED.",
+            "Connect Battery '+' -> 1kΩ Resistor -> Red LED Anode (+) -> Red LED Cathode (-) -> Battery '-'."
+          ],
+          "circuitDiagram": {
+            "diagramType": "red-led-circuit",
+            "caption": "3V Battery + 1kΩ Resistor + Red LED circuit with Anode (+) and Cathode (-) clearly marked.",
+            "notes": "With 3V supply and Vf ≈ 2.0V across a 1kΩ resistor, current is (3.0 - 2.0) / 1000 = 1.0 mA: very safe and clearly visible indoors."
+          },
+          "advantages": [
+            "Lowest forward voltage (~2.0V) among visible LEDs—lights easily from a 3V battery pack.",
+            "Long lifespan, cool operation, and instant switching."
+          ],
+          "limitations": [
+            "Will NOT light reliably from a single 1.5V cell.",
+            "Burns out instantly if connected across 3V or higher without a series resistor or if over-current occurs."
+          ],
+          "safetyPrecautions": [
+            "Always connect a current-limiting resistor in series with an LED when powering from 3V or above.",
+            "Check Anode (+) and Cathode (-) orientation before powering."
+          ],
+          "beginnerExperiment": {
+            "title": "Build a Safe 3V Red LED Indicator",
+            "steps": [
+              "Connect a Double 3V Cell Holder '+' to one leg of a 1kΩ resistor.",
+              "Connect the other leg of the 1kΩ resistor to the Red LED's longer Anode (+) leg.",
+              "Connect the shorter Cathode (-) leg back to the battery '-'."
+            ],
+            "expectedResult": "The Red LED glows gently and safely without warming up."
+          },
+          "relatedComponents": ["resistor-1k", "green-led", "white-led", "battery-holder-3v"]
+        },
+        {
+          "id": "green-led",
+          "name": "Green LED",
+          "categoryId": "leds-resistors",
+          "categoryName": "3. LEDs & Resistors",
+          "shortIntro": "A green Light-Emitting Diode used for 'GO', 'OK', and safe-status indicators in electronic projects.",
+          "whatIsIt": "A Green LED is a polarized semiconductor diode engineered with a wider bandgap semiconductor material than red LEDs so it emits green light.",
+          "howItWorks": "Current flows from Anode (+) to Cathode (-) once applied voltage exceeds its forward voltage (~2.0V–2.4V for standard yellow-green LEDs, or ~2.8V–3.2V for high-brightness emerald green LEDs). A series resistor controls current so the diode does not overheat.",
+          "internalStructure": {
+            "summary": "Longer lead = Anode (+); shorter lead + flat notch on plastic collar = Cathode (-). Look inside a clear epoxy lens: the larger anvil-shaped metal post is the Cathode (-).",
+            "specs": [
+              { "label": "Typical Forward Voltage (Vf)", "value": "~2.0 V – 2.4 V (standard green) or ~3.0 V (pure emerald green)" },
+              { "label": "Safe Current Range", "value": "1 mA – 20 mA" },
+              { "label": "Polarity", "value": "Anode (+) longer pin, Cathode (-) shorter pin + flat edge" }
+            ]
+          },
+          "practicalApplications": [
+            "Traffic light 'GO' indicator models.",
+            "Battery OK / daytime indicator circuits.",
+            "Dual-LED polarity testers (Red for one direction, Green for opposite)."
+          ],
+          "realLifeExamples": [
+            "Power-good indicators on chargers, traffic signals, and network link LEDs."
+          ],
+          "howToConnect": [
+            "Use a 3V Double Cell Holder (1.5V is too low to reach the green LED forward threshold).",
+            "Wire in series with a 1kΩ resistor: Battery '+' -> 1kΩ Resistor -> Green LED Anode (+) -> Cathode (-) -> Battery '-'."
+          ],
+          "circuitDiagram": {
+            "diagramType": "green-led-circuit",
+            "caption": "3V Battery + 1kΩ Resistor + Green LED series circuit.",
+            "notes": "If your Green LED is a high-brightness ~3.0V emerald type, it may glow faintly at 3V with 1kΩ compared to a ~2.1V standard green LED."
+          },
+          "advantages": [
+            "Human eyes are most sensitive to green wavelengths, making it easy to see even at low currents.",
+            "Low heat and high efficiency."
+          ],
+          "limitations": [
+            "Higher forward voltage than Red LEDs, so single 1.5V cells cannot light it directly."
+          ],
+          "safetyPrecautions": [
+            "Always use a series resistor (like 1kΩ) to prevent excessive current.",
+            "Do not reverse-bias beyond ~5V."
+          ],
+          "beginnerExperiment": {
+            "title": "Compare Red vs Green Brightness at 3V",
+            "steps": [
+              "Build the 3V + 1kΩ resistor circuit with a Red LED first and observe brightness.",
+              "Swap the Red LED for the Green LED (keeping Anode + toward the resistor) and compare."
+            ],
+            "expectedResult": "Both light up, and you can observe how forward voltage differences affect current and brightness."
+          },
+          "relatedComponents": ["red-led", "white-led", "resistor-1k", "battery-holder-3v"]
+        },
+        {
+          "id": "white-led",
+          "name": "White LED",
+          "categoryId": "leds-resistors",
+          "categoryName": "3. LEDs & Resistors",
+          "shortIntro": "A bright white illumination LED combining a blue semiconductor chip with a yellow phosphor coating.",
+          "whatIsIt": "A White LED is a high-forward-voltage diode that produces broad-spectrum white light suitable for flashlights, desk lamps, and emergency lanterns.",
+          "howItWorks": "Inside a White LED is actually a blue/UV semiconductor die coated with yellow phosphor (visible as the yellow dot inside the lens). Blue photons excite the phosphor to emit yellow light; the mix of blue and yellow appears bright white to our eyes. Because it uses a blue die, its forward voltage is noticeably higher (~2.8V to 3.4V).",
+          "internalStructure": {
+            "summary": "Clear lens showing a yellow phosphor cup inside. Longer lead = Anode (+); shorter lead + flat base edge = Cathode (-).",
+            "specs": [
+              { "label": "Typical Forward Voltage (Vf)", "value": "~2.8 V – 3.4 V (commonly ~3.0 V)" },
+              { "label": "Note on 3V Supply", "value": "Fresh 3V batteries (~3.1V–3.2V) can light it dimly through 1kΩ; 4.5V (three cells) gives full brightness with a resistor" },
+              { "label": "Polarity", "value": "Anode (+) longer lead, Cathode (-) shorter lead" }
+            ]
+          },
+          "practicalApplications": [
+            "Emergency backup lanterns and mini study lamps.",
+            "Automatic drawer lights.",
+            "Comparing semiconductor forward voltages across Red, Green, and White LEDs."
+          ],
+          "realLifeExamples": [
+            "LED flashlights, smartphone camera flashes, home LED bulbs, and car headlights."
+          ],
+          "howToConnect": [
+            "Connect Battery '+' (3V fresh cells, or 4.5V with an additional cell holder) -> 1kΩ Resistor -> White LED Anode (+) -> Cathode (-) -> Battery '-'.",
+            "Observe why a 3.0V White LED barely glows or stays off if batteries are slightly drained below ~2.8V!"
+          ],
+          "circuitDiagram": {
+            "diagramType": "white-led-circuit",
+            "caption": "White LED circuit showing higher ~3.0V forward voltage requirement compared to Red (~2.0V).",
+            "notes": "With fresh 1.5V cells (~3.1V total), the White LED glows gently. With 4.5V + 1kΩ (or 3V + 220Ω/330Ω additional resistor), it shines brightly."
+          },
+          "advantages": [
+            "Clean bright white light for illumination projects.",
+            "Far more efficient and shock-resistant than a filament bulb."
+          ],
+          "limitations": [
+            "Requires ~3.0V or more to turn on—will not light at 1.5V, and dims quickly as 3V batteries discharge."
+          ],
+          "safetyPrecautions": [
+            "Do not stare directly into a bright White LED at close range.",
+            "Always use a series resistor when powering from 4.5V or higher."
+          ],
+          "beginnerExperiment": {
+            "title": "Observe the Forward-Voltage Threshold",
+            "steps": [
+              "Test the White LED with a Single 1.5V Cell Holder + 1kΩ resistor.",
+              "Now test it with a fresh Double 3V Cell Holder + 1kΩ resistor."
+            ],
+            "expectedResult": "At 1.5V the White LED stays completely dark; at fresh 3V it begins to glow, proving it needs ~3V to cross its forward threshold."
+          },
+          "relatedComponents": ["red-led", "green-led", "resistor-1k", "battery-holder-3v"]
+        },
+        {
+          "id": "resistor-1k",
+          "name": "1kΩ Resistor",
+          "categoryId": "leds-resistors",
+          "categoryName": "3. LEDs & Resistors",
+          "shortIntro": "A 1,000-ohm (1 kΩ) fixed carbon-film or metal-film resistor that safely limits electric current in LED, sensor, and transistor circuits.",
+          "whatIsIt": "A Resistor is a passive two-terminal component that opposes electric current. Your kit's 1kΩ resistor provides 1,000 ohms of resistance, following Ohm's Law: I = V / R.",
+          "howItWorks": "Inside the beige or blue cylindrical body is a thin resistive film cut into a spiral groove. Electrons colliding with the resistive material lose energy as gentle heat, restricting the rate of current flow and dropping voltage proportionally.",
+          "internalStructure": {
+            "summary": "Non-polarized axial component (can be inserted in either direction). Standard 4-band color code for 1kΩ (±5%): Brown (1) - Black (0) - Red (×100) - Gold (±5%). Metal-film 5-band 1kΩ (±1%): Brown - Black - Black - Brown - Brown.",
+            "specs": [
+              { "label": "Resistance", "value": "1,000 Ω (1 kΩ)" },
+              { "label": "4-Band Color Code", "value": "Brown – Black – Red – Gold" },
+              { "label": "Polarity", "value": "None (connect either way)" },
+              { "label": "Typical Power Rating", "value": "0.25 W (1/4 Watt)" }
+            ]
+          },
+          "practicalApplications": [
+            "Current-limiting protection for Red, Green, and White LEDs.",
+            "Forming a voltage divider together with an LDR Light Sensor.",
+            "Limiting base current into a transistor."
+          ],
+          "realLifeExamples": [
+            "Inside every phone charger, television, computer motherboard, and LED strip."
+          ],
+          "howToConnect": [
+            "Resistors have NO polarity—either leg can face '+' or '-'.",
+            "Wire in series with an LED so all current flowing through the LED must pass through the 1kΩ resistor.",
+            "For an LDR voltage divider, connect the 1kΩ resistor from one rail to the center node and the LDR from the center node to the opposite rail."
+          ],
+          "circuitDiagram": {
+            "diagramType": "resistor-1k-demo",
+            "caption": "1kΩ Resistor color-band decoding and Ohm's Law LED protection example.",
+            "notes": "In a 3V circuit with a 2.0V Red LED: V_resistor = 3.0V - 2.0V = 1.0V, so I = 1.0V / 1000Ω = 0.001A (1 mA)."
+          },
+          "advantages": [
+            "Reliable, inexpensive, and non-polarized.",
+            "Protects delicate LEDs and transistor bases from overcurrent."
+          ],
+          "limitations": [
+            "1kΩ can make a 3V White LED quite dim (a smaller resistor like 220Ω–330Ω is often added if higher brightness is needed).",
+            "A 1/4W resistor should not carry more than ~15 mA at 1kΩ (P = I²R)."
+          ],
+          "safetyPrecautions": [
+            "Keep power dissipation well below 0.25 W (safe up to ~15V across 1kΩ, and far below that at 1.5V–3V).",
+            "Do not use a 1/4W resistor directly across high-current motors—it will choke the motor and heat up."
+          ],
+          "beginnerExperiment": {
+            "title": "Decode the Color Bands and Calculate Current",
+            "steps": [
+              "Read the four color bands on your resistor: Brown (1), Black (0), Red (×100), Gold (±5%) = 1,000 Ω.",
+              "Wire it in series with a Red LED and 3V battery holder."
+            ],
+            "expectedResult": "The LED glows safely at ~1 mA, proving how 1kΩ limits current."
+          },
+          "relatedComponents": ["red-led", "green-led", "ldr-sensor", "transistor-bc754"]
+        }
+      ]
+    },
+    {
+      "id": "transistors-sensors",
+      "number": 4,
+      "title": "4. Transistors & Sensors",
+      "description": "Semiconductor switching devices and environmental sensors for smart, automated circuits.",
+      "components": [
+        {
+          "id": "transistor-bc754",
+          "name": "BC754 Transistor",
+          "categoryId": "transistors-sensors",
+          "categoryName": "4. Transistors & Sensors",
+          "shortIntro": "A 3-terminal semiconductor transistor labeled 'BC754' in the kit list—requires physical package marking verification before wiring its pins.",
+          "whatIsIt": "A Bipolar Junction Transistor (BJT) is a 3-terminal semiconductor component (Base, Collector, Emitter) used as an electronic switch or current amplifier. IMPORTANT VERIFICATION NOTICE: Standard European semiconductor catalogs do NOT define an official general-purpose 'BC754' datasheet—this label in hobby kits is often a misprint (for example, for BC547, BC557, or another TO-92 part) or a custom marking. Never assume BC754 means BC547 without inspecting the physical component!",
+          "howItWorks": "In an NPN transistor, a tiny current flowing into the Base-Emitter junction turns ON a much larger current path from Collector to Emitter. In a PNP transistor, polarity and current direction are reversed. Because NPN vs PNP and pin orders (C-B-E vs E-B-C vs B-C-E) vary by exact part number, you MUST verify the physical laser-etched code on your transistor before applying power.",
+          "internalStructure": {
+            "summary": "STOP AND VERIFY MARKING FIRST: Hold the flat face of the black TO-92 plastic body toward you under bright light or a phone camera macro lens. Read the exact printed characters (e.g., BC547, BC557, 2N2222, S8050, etc.). Do NOT assume the pinout until you match that exact code to its datasheet or test it with a multimeter's diode/hFE mode.",
+            "specs": [
+              { "label": "Kit Name", "value": "BC754 Transistor (Unverified part code)" },
+              { "label": "Package", "value": "Typically 3-lead TO-92 plastic package" },
+              { "label": "Pinout Status", "value": "VERIFY PHYSICAL MARKING — Never assume C-B-E or B-C-E blindly" },
+              { "label": "How to Verify", "value": "Inspect printed code + test Base-Emitter / Base-Collector diode drops with a multimeter" }
+            ]
+          },
+          "practicalApplications": [
+            "Electronic switching controlled by an LDR or Touch Sensor.",
+            "Amplifying tiny sensor currents to drive an LED or active buzzer.",
+            "Building light-activated night lights and alarms."
+          ],
+          "realLifeExamples": [
+            "Billions of transistors inside smartphone processors, audio amplifiers, and automatic street lights."
+          ],
+          "howToConnect": [
+            "Step 1: Read the actual etched code on the flat face of your transistor.",
+            "Step 2: Look up that exact code's datasheet (or use a multimeter in Diode Test mode to find which pin is Base and whether it is NPN or PNP).",
+            "Step 3: Always include a current-limiting resistor (e.g., 1kΩ) on the Base pin so excessive current does not destroy the Base-Emitter junction."
+          ],
+          "circuitDiagram": {
+            "diagramType": "transistor-verify-diagram",
+            "caption": "Transistor pin-verification workflow and conceptual NPN low-side switch (verify physical pins 1, 2, 3 first).",
+            "notes": "Pins are intentionally labelled Pin 1 / Pin 2 / Pin 3 (Verify Physical Marking) so you do not wire an unverified pinout."
+          },
+          "advantages": [
+            "Switches circuits silently with zero moving parts.",
+            "Allows tiny microamp/milliamp sensor signals to control larger loads."
+          ],
+          "limitations": [
+            "Sensitive to reversed polarity and missing Base resistors.",
+            "Different TO-92 part numbers have incompatible pin orders (C-B-E vs E-B-C)."
+          ],
+          "safetyPrecautions": [
+            "Never assume 'BC754' equals 'BC547'—always inspect the physical part marking first.",
+            "Always put a resistor (e.g., 1kΩ) in series with the Base pin during experiments.",
+            "Disconnect battery immediately if the transistor feels warm."
+          ],
+          "beginnerExperiment": {
+            "title": "Physical Marking & Multimeter Pin Inspection",
+            "steps": [
+              "Use a magnifying glass or smartphone zoom camera to read the exact etched code on your kit's transistor.",
+              "Record whether it reads BC547, S8050, 2N3904, or another code.",
+              "If you have a multimeter in Diode mode, find the single pin (Base) that shows ~0.6V–0.7V forward drop to the other two pins (red probe on Base = NPN; black probe on Base = PNP)."
+            ],
+            "expectedResult": "You reliably identify the exact transistor polarity and Base/Collector/Emitter pins before powering any circuit."
+          },
+          "relatedComponents": ["resistor-1k", "ldr-sensor", "red-led", "piezo-buzzer"]
+        },
+        {
+          "id": "ldr-sensor",
+          "name": "LDR Light Sensor",
+          "categoryId": "transistors-sensors",
+          "categoryName": "4. Transistors & Sensors",
+          "shortIntro": "A Light-Dependent Resistor (photoresistor) whose electrical resistance decreases sharply as ambient light becomes brighter.",
+          "whatIsIt": "An LDR (Light-Dependent Resistor, also called a photoresistor or CdS cell) is a passive, non-polarized light sensor. You can recognize it by the wavy reddish-orange serpentine track on its flat ceramic top.",
+          "howItWorks": "In darkness, the semiconductor track (often cadmium sulfide) has very few free charge carriers, resulting in high resistance (tens of kΩ to >100 kΩ). When light photons strike the surface, they free electrons in the material, dropping resistance dramatically (often down to a few hundred ohms in bright light).",
+          "internalStructure": {
+            "summary": "Two conductive metal combs separated by a meandering zig-zag photo-sensitive track on a ceramic disc, with two unpolarized wire leads underneath.",
+            "specs": [
+              { "label": "Bright Light Resistance", "value": "Typically ~200 Ω – 1 kΩ (in bright room/sunlight)" },
+              { "label": "Dark Resistance", "value": "Typically ~50 kΩ – 500 kΩ+ (in darkness)" },
+              { "label": "Polarity", "value": "None (non-polarized—connect either way)" }
+            ]
+          },
+          "practicalApplications": [
+            "Day/Night brightness indicators.",
+            "Light-activated security alarms (sensing when a box/drawer opens or a light beam breaks).",
+            "Automatic night-light circuits."
+          ],
+          "realLifeExamples": [
+            "Automatic street lamps turning on at dusk, camera exposure meters, and solar garden lights."
+          ],
+          "howToConnect": [
+            "Because the LDR is non-polarized, either lead can face '+' or '-'.",
+            "Simple brightness demo: wire 3V Battery '+' -> LDR -> Red LED Anode (+) -> Cathode (-) -> Battery '-' (with a 1kΩ resistor if your LDR goes very low in bright sunlight!).",
+            "Better sensing: form a voltage divider with a 1kΩ resistor and feed the midpoint to a verified transistor stage."
+          ],
+          "circuitDiagram": {
+            "diagramType": "ldr-sensor-circuit",
+            "caption": "LDR Light Sensor comparison in Bright Light vs Darkness and a simple light-activated LED demonstration.",
+            "notes": "More light = lower LDR resistance = higher current in a series LED loop. Add a 1kΩ series resistor to protect the LED under bright sunlight."
+          },
+          "advantages": [
+            "Simple, rugged, inexpensive, and non-polarized.",
+            "Large resistance change makes light vs dark easy to detect."
+          ],
+          "limitations": [
+            "Responds relatively slowly (tens of milliseconds) compared to photodiodes.",
+            "Not suitable for driving heavy loads like DC motors directly."
+          ],
+          "safetyPrecautions": [
+            "Include a protective series resistor (like 1kΩ) when wiring an LDR in series with an LED in bright light, because the LDR's resistance can drop low enough to pass excess LED current.",
+            "Wash hands after handling if an old CdS cell has cracked epoxy."
+          ],
+          "beginnerExperiment": {
+            "title": "Bright Light vs Dark Condition LED Dimmer",
+            "steps": [
+              "Wire a 3V battery '+' -> 1kΩ protective resistor -> LDR -> Red LED Anode (+) -> Cathode (-) -> battery '-'.",
+              "Shine a flashlight onto the LDR, then cover the LDR completely with your hand."
+            ],
+            "expectedResult": "Under bright light the LED glows noticeably; when covered in darkness the LDR's high resistance dims or extinguishes the LED."
+          },
+          "relatedComponents": ["resistor-1k", "red-led", "transistor-bc754", "piezo-buzzer"]
+        },
+        {
+          "id": "touch-sensor-chip",
+          "name": "Touch Sensor Chip",
+          "categoryId": "transistors-sensors",
+          "categoryName": "4. Transistors & Sensors",
+          "shortIntro": "A capacitive or resistive touch-sensing integrated circuit/module—always inspect its physical IC marking and PCB silkscreen before wiring.",
+          "whatIsIt": "A Touch Sensor Chip (either a bare IC such as a 6-pin/8-pin SMD chip or a small pre-mounted breakout module with a touch pad) detects human finger contact and switches an electrical output signal. IMPORTANT: Never assume the touch chip is TTP223 without checking its physical marking!",
+          "howItWorks": "Capacitive touch chips measure tiny picofarad changes in capacitance on a conductive touch pad when your finger approaches or touches it, then drive an output pin HIGH or LOW (depending on chip model and mode configuration). However, pin layout, supply voltage range (e.g., 2.0V–5.5V vs 3.3V max), and output drive capability differ significantly across IC families.",
+          "internalStructure": {
+            "summary": "STOP AND INSPECT MARKING FIRST: Check the text printed on the IC package (e.g., '223B', 'T223', 'QT1010', etc.) AND check any PCB header labels ('VCC', 'GND', 'I/O', 'OUT', 'SIG'). Do NOT guess pin order or assume it can drive a motor or bulb directly—most touch ICs only source/sink ~4–8 mA and require a transistor driver for buzzers or bright loads.",
+            "specs": [
+              { "label": "Identification Rule", "value": "Verify exact IC marking & PCB silkscreen labels before powering" },
+              { "label": "Typical Pins (Modules)", "value": "Usually Power (VCC), Ground (GND), and Signal Output (OUT/I/O) — order varies!" },
+              { "label": "Output Current Limit", "value": "Low signal current (often < 8 mA); verify datasheet before connecting buzzers/LEDs" }
+            ]
+          },
+          "practicalApplications": [
+            "Touch-controlled desk lights and study lamps.",
+            "Touch-activated alert buttons.",
+            "Replacement for mechanical pushbuttons with zero wear."
+          ],
+          "realLifeExamples": [
+            "Touch-sensitive bedside lamps, smartphone screens, induction cooktops, and elevator buttons."
+          ],
+          "howToConnect": [
+            "Step 1: Read the silkscreen labels (VCC, GND, OUT/IO) on the board or the exact IC code under magnification.",
+            "Step 2: Confirm operating voltage (e.g., 3V Double Cell Holder) matches the verified IC specification.",
+            "Step 3: Connect VCC to '+' and GND to '-', and connect OUT through a 1kΩ resistor + LED (or verified transistor driver for a buzzer)."
+          ],
+          "circuitDiagram": {
+            "diagramType": "touch-chip-verify-diagram",
+            "caption": "Touch Sensor Chip connection guide highlighting physical marking & silkscreen verification before powering.",
+            "notes": "Do not assume TTP223 pin order—always match your module's printed VCC / GND / OUT labels or IC datasheet."
+          },
+          "advantages": [
+            "No moving mechanical contacts to wear out.",
+            "Works cleanly even through thin plastic or glass overlays (for capacitive types)."
+          ],
+          "limitations": [
+            "Reversed VCC/GND will usually permanently destroy a touch IC.",
+            "Cannot directly power high-current devices like a 130 DC motor."
+          ],
+          "safetyPrecautions": [
+            "Never assume the chip is TTP223 without verifying its exact marking.",
+            "Double-check VCC (+) and GND (-) before connecting the battery.",
+            "Use a current-limiting resistor on LEDs connected to the output pin."
+          ],
+          "beginnerExperiment": {
+            "title": "Verify Chip Marking & Test Signal Output with an LED",
+            "steps": [
+              "Inspect the IC top marking and PCB pin labels (VCC, GND, OUT/I/O) and record them.",
+              "Once verified, power VCC/GND from a 3V Double Cell Holder and wire OUT -> 1kΩ resistor -> Red LED Anode (+) -> Cathode (-) -> GND.",
+              "Touch the sensor pad with your fingertip."
+            ],
+            "expectedResult": "When properly verified and wired, touching the pad toggles or activates the LED cleanly."
+          },
+          "relatedComponents": ["jumper-wires-mf", "resistor-1k", "red-led", "transistor-bc754"]
+        }
+      ]
+    },
+    {
+      "id": "power-supply",
+      "number": 5,
+      "title": "5. Power Supply",
+      "description": "Safe low-voltage DC battery cells and battery holders that energize your experiments.",
+      "components": [
+        {
+          "id": "battery-cells-1v5",
+          "name": "1.5V Battery Cells",
+          "categoryId": "power-supply",
+          "categoryName": "5. Power Supply",
+          "shortIntro": "Standard 1.5V DC cylindrical primary battery cells (AA/AAA) providing safe portable electrical energy for beginner circuits.",
+          "whatIsIt": "A 1.5V Battery Cell is an electrochemical power source that converts stored chemical energy into direct current (DC) electrical energy at approximately 1.5 volts between its raised positive (+) button and flat negative (-) base.",
+          "howItWorks": "Chemical reactions inside the cell separate electrical charges: electrons accumulate at the negative (-) zinc anode and flow through your external circuit toward the positive (+) cathode whenever a closed conducting loop is formed.",
+          "internalStructure": {
+            "summary": "Outer metal jacket/base = Negative (-) terminal; raised small center cap at top = Positive (+) terminal. Inside are alkaline or zinc-carbon chemistry layers separated by an electrolyte paste.",
+            "specs": [
+              { "label": "Nominal Voltage", "value": "1.5 V DC per cell (fresh ~1.55–1.6V)" },
+              { "label": "Series Connection (2 cells)", "value": "1.5V + 1.5V = 3.0 V DC" },
+              { "label": "Polarity", "value": "Raised tip = Positive (+), Flat base = Negative (-)" }
+            ]
+          },
+          "practicalApplications": [
+            "Powering 1.5V DC bulbs directly.",
+            "Powering 3V LED, buzzer, and 130 DC motor circuits when two cells are combined in series.",
+            "Brief electromagnet coil demonstrations."
+          ],
+          "realLifeExamples": [
+            "TV remote controls, wall clocks, wireless mice, and portable flashlights."
+          ],
+          "howToConnect": [
+            "Always insert cells into a proper Battery Holder matching the '+' and '-' markings molded inside the holder.",
+            "Check circuit voltage needs: 1.5V lights a 1.5V bulb; 3V (two cells) is needed for most Red/Green/White LEDs and active 3V buzzers."
+          ],
+          "circuitDiagram": {
+            "diagramType": "battery-cell-demo",
+            "caption": "1.5V Battery Cell polarity anatomy and how two 1.5V cells in series add up to 3.0V.",
+            "notes": "Two 1.5V cells in series (+ to - to +) add voltages: 1.5V + 1.5V = 3.0V."
+          },
+          "advantages": [
+            "Very safe low voltage—cannot cause electric shock.",
+            "Inexpensive and widely available."
+          ],
+          "limitations": [
+            "Voltage sags under heavy loads (like DC motors or electromagnet coils).",
+            "Single 1.5V cell cannot overcome the ~1.8V–3.2V forward threshold of LEDs."
+          ],
+          "safetyPrecautions": [
+            "NEVER short-circuit '+' directly to '-' with a wire—the cell can get dangerously hot and leak.",
+            "Do not mix old and new cells, or alkaline and zinc-carbon cells, in the same holder.",
+            "Never attempt to recharge non-rechargeable 1.5V cells."
+          ],
+          "beginnerExperiment": {
+            "title": "Observe Cell Polarity and Series Addition",
+            "steps": [
+              "Identify the raised '+' button and flat '-' base on two 1.5V cells.",
+              "Power a 1.5V DC bulb using one cell in a Single 1.5V Cell Holder.",
+              "Note why LEDs require two cells in series (3V) while the 1.5V bulb runs on one cell."
+            ],
+            "expectedResult": "The 1.5V bulb glows nicely on a single 1.5V cell, confirming low-voltage filament operation."
+          },
+          "relatedComponents": ["battery-holder-1v5", "battery-holder-3v", "bulb-1v5", "dc-motor-130"]
+        },
+        {
+          "id": "battery-holder-1v5",
+          "name": "Single 1.5V Cell Holder",
+          "categoryId": "power-supply",
+          "categoryName": "5. Power Supply",
+          "shortIntro": "A single-slot plastic battery housing with spring contacts and color-coded wire leads delivering 1.5V DC safely.",
+          "whatIsIt": "The Single 1.5V Cell Holder securely holds one 1.5V cell and provides convenient red ('+') and black ('-') insulated wire leads for connecting into circuits.",
+          "howItWorks": "A coiled steel spring at one end presses the flat '-' terminal of the battery firmly against the opposite '+' contact plate, routing 1.5V DC out through the red and black wires.",
+          "internalStructure": {
+            "summary": "Spring side = Negative (-) connected to the Black wire; flat contact plate = Positive (+) connected to the Red wire.",
+            "specs": [
+              { "label": "Output Voltage", "value": "1.5 V DC (with 1 cell installed)" },
+              { "label": "Wire Colors", "value": "Red = Positive (+), Black = Negative (-)" }
+            ]
+          },
+          "practicalApplications": [
+            "Powering a 1.5V DC Bulb at its exact rated voltage.",
+            "Energizing an iron-nail electromagnet safely in short pulses.",
+            "Gentle low-speed 130 DC motor tests."
+          ],
+          "realLifeExamples": [
+            "Single-cell penlights, wall clock battery bays, and mini science kits."
+          ],
+          "howToConnect": [
+            "Insert the flat '-' end of the 1.5V cell against the holder's metal coil spring.",
+            "Keep the red and black output wires separated until connected through a load or switch."
+          ],
+          "circuitDiagram": {
+            "diagramType": "holder-1v5-demo",
+            "caption": "Single 1.5V Cell Holder powering a 1.5V DC Bulb in a Bulb Holder via a Rocker Switch.",
+            "notes": "Matching a 1.5V holder to a 1.5V bulb prevents filament burnout."
+          },
+          "advantages": [
+            "Protects the battery from falling loose and provides easy wire leads.",
+            "Ideal exact voltage match for 1.5V DC bulbs."
+          ],
+          "limitations": [
+            "1.5V is too low to light Red, Green, or White LEDs directly."
+          ],
+          "safetyPrecautions": [
+            "Remove the cell if storing the kit or if the red and black leads might touch inside a bag.",
+            "Never insert the cell backwards."
+          ],
+          "beginnerExperiment": {
+            "title": "Build a Safe 1.5V Mini Lantern",
+            "steps": [
+              "Insert one 1.5V cell into the Single 1.5V Cell Holder.",
+              "Connect Red (+) -> Rocker Switch -> Bulb Holder -> Black (-)."
+            ],
+            "expectedResult": "Flipping the switch lights the 1.5V bulb cleanly at its rated voltage."
+          },
+          "relatedComponents": ["battery-cells-1v5", "bulb-1v5", "bulb-holder", "battery-holder-3v"]
+        },
+        {
+          "id": "battery-holder-3v",
+          "name": "Double 3V Cell Holder",
+          "categoryId": "power-supply",
+          "categoryName": "5. Power Supply",
+          "shortIntro": "A two-cell series battery holder that combines two 1.5V cells to output 3.0V DC for LEDs, buzzers, sensors, and motors.",
+          "whatIsIt": "The Double 3V Cell Holder houses two 1.5V cells wired internally in series, doubling the voltage to 3.0V DC through its red ('+') and black ('-') leads.",
+          "howItWorks": "An internal metal jumper strip connects the positive terminal of Cell 1 to the negative spring of Cell 2, stacking their voltages (1.5V + 1.5V = 3.0V) while keeping current capacity equal to one cell.",
+          "internalStructure": {
+            "summary": "Two parallel slots connected in series internally. Always follow the '+' and '-' diagrams molded inside the plastic case—one cell faces up, the other faces opposite!",
+            "specs": [
+              { "label": "Output Voltage", "value": "3.0 V DC (two 1.5V cells in series)" },
+              { "label": "Wire Colors", "value": "Red = +3V, Black = 0V (GND / -)" }
+            ]
+          },
+          "practicalApplications": [
+            "Powering Red, Green, and White LEDs (always with a series resistor!).",
+            "Running the 130 DC Motor + 4-Blade Fan at full brisk speed.",
+            "Powering Active Piezo Buzzers and Touch/LDR sensor circuits."
+          ],
+          "realLifeExamples": [
+            "2-AA flashlights, wireless keyboards, game controllers, and portable radios."
+          ],
+          "howToConnect": [
+            "Check both slots carefully: insert each cell with its flat '-' end pressing against the spring.",
+            "Connect Red ('+') and Black ('-') into your breadboard or switch circuit—never touch Red and Black together."
+          ],
+          "circuitDiagram": {
+            "diagramType": "holder-3v-demo",
+            "caption": "Double 3V Cell Holder internal series connection powering a 1kΩ resistor and LED.",
+            "notes": "3.0V is enough to turn on Red (~2.0V), Green (~2.2V), and fresh White (~3.0V) LEDs safely when paired with a resistor."
+          },
+          "advantages": [
+            "Supplies 3.0V—the sweet spot for beginner LEDs, buzzers, and 3V motors.",
+            "Built-in series link reduces external wiring clutter."
+          ],
+          "limitations": [
+            "Too high for a 1.5V-rated incandescent bulb (can burn out or shorten the bulb's filament life!)."
+          ],
+          "safetyPrecautions": [
+            "Never connect a 3V holder directly to a 1.5V DC bulb.",
+            "Always use a series resistor with LEDs on 3V.",
+            "Ensure cells are oriented accurately so they do not oppose or overheat."
+          ],
+          "beginnerExperiment": {
+            "title": "Power a 3V Motor & LED Dual Circuit",
+            "steps": [
+              "Insert two 1.5V cells into the Double 3V Cell Holder.",
+              "Connect Red (+) through a Rocker Switch to a 1kΩ resistor + Red LED back to Black (-)."
+            ],
+            "expectedResult": "The 3V supply reliably lights the LED with safe current."
+          },
+          "relatedComponents": ["battery-cells-1v5", "battery-holder-1v5", "red-led", "dc-motor-130"]
+        }
+      ]
+    },
+    {
+      "id": "motors-output",
+      "number": 6,
+      "title": "6. Motors & Output Devices",
+      "description": "Motion, airflow, and incandescent light output components for mechanical and visual projects.",
+      "components": [
+        {
+          "id": "dc-motor-130",
+          "name": "130 DC Motor",
+          "categoryId": "motors-output",
+          "categoryName": "6. Motors & Output Devices",
+          "shortIntro": "A compact brushed DC electric motor (type '130') that converts 1.5V–3V DC electricity into fast rotational motion.",
+          "whatIsIt": "The 130 DC Motor is a classic hobby cylindrical-flat motor with two brass solder tabs on the back cap and a 2 mm steel output shaft on the front.",
+          "howItWorks": "Inside the steel casing are two curved permanent magnets and a spinning wire-wound armature (rotor) connected through a segmented commutator and spring brushes. When DC current flows through the armature coils, magnetic forces push against the permanent magnets (Lorentz force), spinning the shaft. Reversing '+' and '-' reverses the spin direction!",
+          "internalStructure": {
+            "summary": "Two rear terminals (non-polarized for direction: swapping '+' and '-' reverses clockwise vs counter-clockwise rotation), 2.0 mm front output shaft, internal permanent stator magnets, and 3-pole copper rotor.",
+            "specs": [
+              { "label": "Typical Hobby Rating", "value": "1.5 V – 3.0 V DC (verify exact motor label; some variants handle up to 6V)" },
+              { "label": "No-Load Speed (3V)", "value": "Typically several thousand RPM" },
+              { "label": "Current Draw", "value": "Moderate-to-high (~150 mA – 600 mA under load; stalls higher)" }
+            ]
+          },
+          "practicalApplications": [
+            "Portable mini desk fan (with the 4-Blade Fan attached).",
+            "Vibration demonstrator (with a small off-center attachment).",
+            "Toy cars, conveyor models, and cooling fan status indicators."
+          ],
+          "realLifeExamples": [
+            "Cordless hand fans, motorized toys, electric toothbrushes, and RC car drives."
+          ],
+          "howToConnect": [
+            "Use alligator clips or 10cm hookup wires through the two rear brass tabs—avoid powering through a tiny 1kΩ resistor (a 1kΩ resistor drops too much voltage to spin a motor!).",
+            "Wire Battery '+' -> Rocker Switch -> Motor Terminal A, and Motor Terminal B -> Battery '-'."
+          ],
+          "circuitDiagram": {
+            "diagramType": "dc-motor-circuit",
+            "caption": "130 DC Motor controlled by a Rocker Switch on a Double 3V Cell Holder, with spin-direction reversal note.",
+            "notes": "Swapping the two motor wires reverses rotation direction immediately."
+          },
+          "advantages": [
+            "High rotational speed from simple 1.5V–3V batteries.",
+            "Direction easily reversed by swapping battery polarity."
+          ],
+          "limitations": [
+            "Draws much more current than LEDs—drains small batteries quickly.",
+            "Must NOT be driven through a 1kΩ resistor or directly from a fragile Touch Sensor IC pin."
+          ],
+          "safetyPrecautions": [
+            "Check your motor's voltage rating before applying >3V.",
+            "Keep hair, fingers, and loose wires clear of the spinning shaft and fan blades.",
+            "Do not hold the shaft stalled while powered—stall current heats the motor and drains batteries fast."
+          ],
+          "beginnerExperiment": {
+            "title": "Test Forward & Reverse Motor Spin",
+            "steps": [
+              "Clip alligator leads from a 3V Cell Holder (via Rocker Switch) to the two motor tabs.",
+              "Turn ON and observe shaft spin direction (attach a tiny piece of tape to the shaft to see it).",
+              "Turn OFF, swap the two clips at the motor, and turn ON again."
+            ],
+            "expectedResult": "The motor spins smoothly in the opposite direction when polarity is reversed."
+          },
+          "relatedComponents": ["fan-4-blade", "battery-holder-3v", "rocker-switch", "alligator-clips"]
+        },
+        {
+          "id": "fan-4-blade",
+          "name": "4-Blade Fan",
+          "categoryId": "motors-output",
+          "categoryName": "6. Motors & Output Devices",
+          "shortIntro": "A lightweight plastic 4-blade propeller designed to press-fit onto the 2 mm shaft of a 130 DC Motor to move air.",
+          "whatIsIt": "The 4-Blade Fan is an aerodynamic axial propeller with four angled blades molded around a central hub sized specifically for a 2 mm DC motor shaft.",
+          "howItWorks": "Each blade is tilted at an angle (pitch). As the 130 DC motor spins the fan, the angled blades push air molecules forward along the motor's axis—creating a cooling breeze in one direction (or reverse breeze if motor polarity is swapped!).",
+          "internalStructure": {
+            "summary": "Flexible ABS/polypropylene plastic hub with a ~1.9–2.0 mm friction-fit center bore.",
+            "specs": [
+              { "label": "Shaft Fit", "value": "2.0 mm standard 130 DC motor shaft" },
+              { "label": "Material", "value": "Lightweight flexible plastic (safe at 1.5V–3V speeds)" }
+            ]
+          },
+          "practicalApplications": [
+            "Portable mini desk fan project.",
+            "Cooling fan airflow & motor direction experiments."
+          ],
+          "realLifeExamples": [
+            "Desktop USB fans, computer case cooling fans, and drone propellers."
+          ],
+          "howToConnect": [
+            "Hold the back of the motor shaft (or support the motor body) while gently pressing the fan hub straight onto the 2 mm front shaft.",
+            "Leave ~1–2 mm clearance so the plastic hub does not rub against the motor front bearing."
+          ],
+          "circuitDiagram": {
+            "diagramType": "fan-motor-assembly",
+            "caption": "4-Blade Fan mounted on the 130 DC Motor shaft showing airflow direction reversal when polarity flips.",
+            "notes": "Reversing motor wires flips airflow from blowing forward to pulling backward."
+          },
+          "advantages": [
+            "Lightweight so the 130 motor accelerates quickly.",
+            "Visualizes motor spin direction and speed clearly."
+          ],
+          "limitations": [
+            "Provides no electrical function on its own—requires a spinning motor shaft.",
+            "Can wobble if bent or installed crookedly."
+          ],
+          "safetyPrecautions": [
+            "Keep eyes, fingers, and loose clothing away from spinning blades.",
+            "Never glue or jam the fan hub forcefully—press gently so you do not bend the motor shaft."
+          ],
+          "beginnerExperiment": {
+            "title": "Airflow Direction Test",
+            "steps": [
+              "Press the 4-Blade Fan onto the 130 DC motor shaft.",
+              "Power with 3V and feel whether air blows forward or backward.",
+              "Swap the battery wires and feel the airflow reverse."
+            ],
+            "expectedResult": "Reversing electrical polarity reverses airflow direction."
+          },
+          "relatedComponents": ["dc-motor-130", "battery-holder-3v", "rocker-switch", "green-led"]
+        },
+        {
+          "id": "bulb-1v5",
+          "name": "1.5V DC Bulb",
+          "categoryId": "motors-output",
+          "categoryName": "6. Motors & Output Devices",
+          "shortIntro": "A miniature 1.5V incandescent screw-base filament lamp that produces warm light when current heats its thin tungsten wire.",
+          "whatIsIt": "A 1.5V DC Bulb (E10 miniature screw base) is a classic incandescent lamp. Unlike an LED, it has NO polarity and contains no semiconductor junction—just a fine metal filament inside an evacuated or gas-filled glass globe.",
+          "howItWorks": "When ~1.5V forces current through the tiny tungsten filament, electrical resistance heats the wire to over 2,000 °C so it glows bright warm yellow-white (incandescence).",
+          "internalStructure": {
+            "summary": "Two contacts: the threaded metal screw shell is Contact 1, and the isolated solder tip at the very bottom is Contact 2. Non-polarized (works identically regardless of which contact is '+' or '-').",
+            "specs": [
+              { "label": "Rated Voltage", "value": "1.5 V DC (do NOT exceed 1.5V–2.0V!)" },
+              { "label": "Base Type", "value": "E10 miniature screw base" },
+              { "label": "Polarity", "value": "None (non-polarized)" }
+            ]
+          },
+          "practicalApplications": [
+            "Single-cell emergency lantern and drawer light.",
+            "Demonstrating series vs parallel circuits without worrying about LED polarity."
+          ],
+          "realLifeExamples": [
+            "Traditional pocket flashlights, bicycle headlamps, and vintage dashboard indicators."
+          ],
+          "howToConnect": [
+            "Screw gently into a compatible Bulb Holder (recommended), or touch one wire to the threaded side and the other wire to the bottom center tip.",
+            "Power strictly from a Single 1.5V Cell Holder (not a 3V double holder unless two 1.5V bulbs are wired in series!)."
+          ],
+          "circuitDiagram": {
+            "diagramType": "bulb-1v5-circuit",
+            "caption": "1.5V DC Bulb in Bulb Holder powered by a Single 1.5V Cell Holder + Rocker Switch.",
+            "notes": "Do not power a single 1.5V bulb from a 3V double holder—the filament can overheat and burn out."
+          },
+          "advantages": [
+            "No polarity—cannot be wired backwards.",
+            "Runs directly on a single 1.5V cell without needing an external resistor."
+          ],
+          "limitations": [
+            "Fragile glass and delicate filament; burns out quickly if over-volted to 3V.",
+            "Much lower efficiency and shorter life than LEDs (wastes energy as heat)."
+          ],
+          "safetyPrecautions": [
+            "Never connect a 1.5V bulb across 3V or higher—overvoltage snaps the filament.",
+            "Handle gently so the glass dome does not crack; let it cool before unscrewing after long operation."
+          ],
+          "beginnerExperiment": {
+            "title": "Compare Incandescent Bulb vs LED Polarity",
+            "steps": [
+              "Mount the 1.5V bulb in the Bulb Holder and power with the Single 1.5V Cell Holder.",
+              "Swap the red and black battery wires."
+            ],
+            "expectedResult": "The 1.5V bulb glows identically in both directions, proving it is non-polarized (unlike an LED)."
+          },
+          "relatedComponents": ["bulb-holder", "battery-holder-1v5", "rocker-switch", "hookup-wires"]
+        },
+        {
+          "id": "bulb-holder",
+          "name": "Bulb Holder",
+          "categoryId": "motors-output",
+          "categoryName": "6. Motors & Output Devices",
+          "shortIntro": "A screw-socket mounting base with two brass screw terminals that securely holds a miniature E10 1.5V DC Bulb.",
+          "whatIsIt": "The Bulb Holder is a plastic-and-brass socket fixture that makes reliable electrical contact with both the side thread and bottom center tip of a 1.5V miniature screw bulb.",
+          "howItWorks": "One brass screw terminal connects electrically to the threaded outer collar; the second brass screw terminal connects to the springy center tab underneath the bulb. Screwing the bulb down presses its bottom contact onto the spring tab.",
+          "internalStructure": {
+            "summary": "Insulated plastic base with E10 threaded sleeve + bottom spring tongue wired to two external screw terminals (non-polarized).",
+            "specs": [
+              { "label": "Socket Size", "value": "E10 miniature screw base" },
+              { "label": "Terminals", "value": "Two brass screw posts (accept hookup wire or alligator clips)" }
+            ]
+          },
+          "practicalApplications": [
+            "Desk/table mounting for mini lanterns and test lamps.",
+            "Demonstrating switches and simple battery status loops."
+          ],
+          "realLifeExamples": [
+            "Household lamp sockets (miniature low-voltage educational version)."
+          ],
+          "howToConnect": [
+            "Loosen both screw terminals slightly, wrap stripped hookup wire ends clockwise under the heads, and tighten gently.",
+            "Screw the 1.5V DC bulb in firmly until it seats against the bottom center spring."
+          ],
+          "circuitDiagram": {
+            "diagramType": "bulb-holder-anatomy",
+            "caption": "Bulb Holder internal contacts showing side-thread terminal and bottom-tip spring terminal.",
+            "notes": "Verify the two brass tabs underneath the holder do not bend into contact with each other."
+          },
+          "advantages": [
+            "Frees both hands and prevents intermittent flickers.",
+            "Allows easy bulb replacement."
+          ],
+          "limitations": [
+            "Fits only compatible E10 miniature screw bulbs."
+          ],
+          "safetyPrecautions": [
+            "Do not overtighten the glass bulb or screw terminals.",
+            "Keep wire strands neat under each screw so no whisker touches the opposite terminal."
+          ],
+          "beginnerExperiment": {
+            "title": "Build a Workbench Test Lamp",
+            "steps": [
+              "Secure two 10cm hookup wires under the Bulb Holder's two screw terminals.",
+              "Screw in the 1.5V DC Bulb and wire in series with a Rocker Switch and Single 1.5V Cell Holder."
+            ],
+            "expectedResult": "You get a sturdy, reliable test lamp ready for continuity and switch experiments."
+          },
+          "relatedComponents": ["bulb-1v5", "battery-holder-1v5", "hookup-wires", "rocker-switch"]
+        }
+      ]
+    },
+    {
+      "id": "electromagnetism-materials",
+      "number": 7,
+      "title": "7. Electromagnetism & Materials",
+      "description": "Ferromagnetic cores, insulated winding wire, and steel test items for electromagnetism experiments.",
+      "components": [
+        {
+          "id": "iron-nail",
+          "name": "Iron Nail",
+          "categoryId": "electromagnetism-materials",
+          "categoryName": "7. Electromagnetism & Materials",
+          "shortIntro": "A soft ferromagnetic iron/steel nail that acts as a magnetic core to multiply the magnetic field inside an electromagnet coil.",
+          "whatIsIt": "An Iron Nail is a rod of ferromagnetic metal. On its own it is not a permanent magnet, but when placed inside a current-carrying copper coil, its microscopic magnetic domains align and turn it into a strong temporary electromagnet.",
+          "howItWorks": "Current flowing through coiled insulated copper wire produces a magnetic field along the coil's axis. The iron nail concentrates those magnetic flux lines hundreds of times more effectively than air, creating distinct North and South poles at the nail's ends while current flows.",
+          "internalStructure": {
+            "summary": "Solid ferromagnetic iron/low-carbon steel rod with flat head and tapered tip.",
+            "specs": [
+              { "label": "Role", "value": "Ferromagnetic core (concentrates magnetic flux)" },
+              { "label": "Behavior", "value": "Becomes strongly magnetic when coil is energized; loses most magnetism when power stops" }
+            ]
+          },
+          "practicalApplications": [
+            "Magnetic pickup tool for steel paperclips.",
+            "Electromagnet strength experiments (varying turns and current)."
+          ],
+          "realLifeExamples": [
+            "Scrapyard lifting cranes, electric doorbells, relays, and solenoid door locks."
+          ],
+          "howToConnect": [
+            "Wrap INSULATED (enamelled) copper wire tightly and neatly around the shaft of the iron nail (e.g., 30–60 turns).",
+            "Do NOT connect electrical battery leads directly to the iron nail itself—the current must travel AROUND the nail inside the insulated copper coil!"
+          ],
+          "circuitDiagram": {
+            "diagramType": "electromagnet-nail-demo",
+            "caption": "Insulated Copper Wire coiled around an Iron Nail to attract Paperclips when powered briefly by 1.5V.",
+            "notes": "Insulated wire is mandatory so turns do not short-circuit against the metal nail."
+          },
+          "advantages": [
+            "Multiplies coil magnetic strength dramatically.",
+            "Can be turned ON and OFF magnetically using a switch."
+          ],
+          "limitations": [
+            "High-carbon steel nails may retain slight residual magnetism after power is cut."
+          ],
+          "safetyPrecautions": [
+            "Watch out for the sharp nail tip during winding and testing.",
+            "Remember the coil and nail can become warm/hot—power only for brief 5–10 second pulses!"
+          ],
+          "beginnerExperiment": {
+            "title": "Turn an Iron Nail into a Switchable Magnet",
+            "steps": [
+              "Wind 40 neat turns of insulated copper wire around the Iron Nail.",
+              "Scrape/sand the enamel insulation off ONLY the two wire tips.",
+              "Connect briefly through a switch to a Single 1.5V Cell Holder and bring the nail tip near paperclips."
+            ],
+            "expectedResult": "The nail picks up paperclips while switched ON and drops them when switched OFF."
+          },
+          "relatedComponents": ["copper-wire", "paperclips", "battery-holder-1v5", "alligator-clips"]
+        },
+        {
+          "id": "copper-wire",
+          "name": "Copper Wire",
+          "categoryId": "electromagnetism-materials",
+          "categoryName": "7. Electromagnetism & Materials",
+          "shortIntro": "Insulated (enamelled/magnet) copper wire used to wind electromagnet coils and conduct low-resistance paths.",
+          "whatIsIt": "Copper Wire for electromagnetism experiments is thin copper coated with a clear or amber enamel varnish insulation. Although it looks like bare shiny copper, the enamel layer insulates adjacent turns from touching electrically!",
+          "howItWorks": "Because the enamel prevents adjacent coils from short-circuiting against each other or against the metal iron nail, current is forced to travel in circles around every single turn—adding up each loop's magnetic field.",
+          "internalStructure": {
+            "summary": "High-conductivity copper core coated with a thin insulating enamel polymer layer. To make electrical contact, you MUST gently scrape or sand the enamel off the final ~1 cm at both ends.",
+            "specs": [
+              { "label": "Insulation Type", "value": "Thin clear/amber enamel coating (magnet wire)" },
+              { "label": "Electrical Resistance", "value": "Very low (< 1 Ω for short coils)" },
+              { "label": "Warning", "value": "Low resistance acts nearly like a short circuit on a battery—energize briefly!" }
+            ]
+          },
+          "practicalApplications": [
+            "Winding electromagnet coils on an iron nail.",
+            "Testing how number of coil turns affects lifting strength.",
+            "Custom conductors and continuity experiments."
+          ],
+          "realLifeExamples": [
+            "Motor windings, transformers, speakers, and inductor coils."
+          ],
+          "howToConnect": [
+            "ALWAYS use insulated copper wire for electromagnet windings (never bare uninsulated wire on an iron nail!).",
+            "Sand or scrape ~10 mm of the two ends until bright raw copper shows, then clamp alligator clips to the two scraped ends."
+          ],
+          "circuitDiagram": {
+            "diagramType": "copper-wire-coil-demo",
+            "caption": "Enamelled Copper Wire structure showing insulation along the coil and stripped ends for alligator clips.",
+            "notes": "If the ends are NOT scraped clean of enamel, no current will flow at all!"
+          },
+          "advantages": [
+            "Thin enamel lets you pack dozens of tight turns cleanly onto a nail.",
+            "Excellent electrical conductivity."
+          ],
+          "limitations": [
+            "Very low resistance means high current flows directly from a battery, heating the wire and draining the battery rapidly."
+          ],
+          "safetyPrecautions": [
+            "HEAT & SHORT-CIRCUIT WARNING: An electromagnet coil is a near-short-circuit DC load. The coil and battery can get hot rapidly—connect only for a few seconds at a time!",
+            "Always use insulated (enamelled) wire, never bare wire, when winding around a metal nail.",
+            "Never connect copper wire coils to wall outlets."
+          ],
+          "beginnerExperiment": {
+            "title": "Compare 20 Turns vs 50 Turns",
+            "steps": [
+              "Wind 20 turns of insulated copper wire around the Iron Nail, scrape ends, pulse 1.5V for 5 seconds, and count lifted paperclips.",
+              "Let cool, add 30 more turns (50 total) in the same winding direction, pulse 1.5V again, and count lifted paperclips."
+            ],
+            "expectedResult": "50 turns lifts noticeably more paperclips than 20 turns because magnetic field strength increases with ampere-turns."
+          },
+          "relatedComponents": ["iron-nail", "paperclips", "alligator-clips", "battery-holder-1v5"]
+        },
+        {
+          "id": "paperclips",
+          "name": "Paperclips",
+          "categoryId": "electromagnetism-materials",
+          "categoryName": "7. Electromagnetism & Materials",
+          "shortIntro": "Steel-core paperclips used as ferromagnetic test loads for electromagnets and as conductive metal bridges in continuity tests.",
+          "whatIsIt": "Standard metallic Paperclips are formed from drawn steel wire (often nickel-plated or zinc-coated). Because steel contains iron, they are strongly attracted to magnets and electromagnets, and bare metal clips also conduct electricity.",
+          "howItWorks": "As a ferromagnetic material, a paperclip becomes temporarily magnetized when brought into the magnetic field of an energized Iron Nail electromagnet, pulling it toward the nail tip. Electrically, bare metal clips provide a continuous conductive path for continuity tests (vinyl-coated clips insulate until scratched).",
+          "internalStructure": {
+            "summary": "Bent steel wire loop (ferromagnetic and electrically conductive if uncoated).",
+            "specs": [
+              { "label": "Core Material", "value": "Ferromagnetic steel wire" },
+              { "label": "Uses", "value": "Magnetic pickup weight gauge & conductive test object" }
+            ]
+          },
+          "practicalApplications": [
+            "Measuring how many clips an electromagnet can lift in strength tests.",
+            "Testing electrical conductivity in a Wire Continuity Tester.",
+            "Improvised mechanical contacts in classroom switch models."
+          ],
+          "realLifeExamples": [
+            "Office fasteners and laboratory magnetic field demonstration targets."
+          ],
+          "howToConnect": [
+            "For magnet experiments: lay bare paperclips in a small pile on a non-metal table and bring the energized nail tip just above them.",
+            "For continuity tests: clamp red and black test probes onto opposite ends of a bare metal paperclip."
+          ],
+          "circuitDiagram": {
+            "diagramType": "paperclips-demo",
+            "caption": "Paperclips used as both ferromagnetic lifting targets and a continuity test bridge.",
+            "notes": "Plastic-coated colored paperclips do not conduct electricity on the outside, though the steel inside still responds to magnets!"
+          },
+          "advantages": [
+            "Uniform weight makes it easy to measure electromagnet strength quantitatively (e.g., 'lifted 6 clips').",
+            "Safe, inexpensive, and reusable."
+          ],
+          "limitations": [
+            "Plastic-coated paperclips block electrical contact unless tips are bare steel.",
+            "Pure aluminum or brass clips are NOT magnetic—ensure yours are steel."
+          ],
+          "safetyPrecautions": [
+            "Never insert paperclips into wall outlets or battery holders.",
+            "Keep sharp unfolded clip ends away from eyes."
+          ],
+          "beginnerExperiment": {
+            "title": "Test Magnetic vs Electrical Properties",
+            "steps": [
+              "Test whether a paperclip completes your Wire Continuity Tester LED circuit.",
+              "Then see how many paperclips your Iron Nail electromagnet can lift in a 5-second 1.5V pulse."
+            ],
+            "expectedResult": "Bare steel paperclips conduct electricity cleanly AND are lifted by the energized electromagnet."
+          },
+          "relatedComponents": ["iron-nail", "copper-wire", "alligator-clips", "red-led"]
+        }
+      ]
+    }
+  ]
+}
+

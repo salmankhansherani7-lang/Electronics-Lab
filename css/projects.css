@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Electronics Projects Lab Styles
+   ========================================================================== */
+
+.projects-hero {
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--border-blue);
+  padding: 44px 0 32px;
+  text-align: center;
+}
+
+.projects-hero h1 {
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.projects-hero .subtitle {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.projects-hero p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--text-muted);
+}
+
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 28px 0 24px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-blue);
+  background: #ffffff;
+  color: var(--heading);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: var(--transition);
+}
+
+.filter-pill:hover {
+  background: var(--bg-secondary);
+  color: var(--primary);
+}
+
+.filter-pill.active {
+  background: var(--primary-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(8, 102, 217, 0.24);
+}
+
+.projects-count {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 64px;
+}
+
+.project-card {
+  background: #ffffff;
+  border: 1px solid var(--border-grey);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-blue);
+  box-shadow: var(--shadow-md);
+}
+
+.project-card-visual {
+  background: linear-gradient(180deg, #f4f9ff 0%, #eaf3ff 100%);
+  border-bottom: 1px solid var(--border-blue);
+  padding: 16px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-card-visual svg {
+  max-height: 138px;
+  width: auto;
+  max-width: 100%;
+}
+
+.project-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.project-time {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.project-card h3 {
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+}
+
+.project-card p {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  margin: 0 0 14px;
+  flex: 1;
+}
+
+.project-components-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.mini-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-blue);
+  color: var(--heading);
+}
+
+.mini-tag.extra {
+  background: var(--warning-bg);
+  border-color: #f6d58e;
+  color: #92400e;
+}
+
+/* Detailed Project View Panel */
+.project-detail-view {
+  padding: 28px 0 64px;
+}
+
+.project-detail-shell {
+  background: #ffffff;
+  border: 1px solid var(--border-blue);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+}
+
+.project-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.project-detail-header {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-grey);
+  margin-bottom: 26px;
+}
+
+.project-detail-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 10px 0 12px;
+}
+
+.project-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .projects-grid,
+  .project-detail-header,
+  .project-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-detail-shell {
+    padding: 20px;
+  }
+}
+

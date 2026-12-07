@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electronics Projects Lab — ELECTRONICS LAB</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Electronics Lab Home">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="7" width="10" height="10" rx="2" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+            <circle cx="12" cy="12" r="2" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="brand-text">ELECTRONICS LAB</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="projects.html" class="active">Projects</a></li>
+          <li><a href="circuit-builder.html">Circuit Builder</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-search-wrap">
+        <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="global-search-input" class="nav-search-input" placeholder="Search components, projects..." autocomplete="off" aria-label="Global search" />
+        <button type="button" id="global-search-clear" class="nav-search-clear" aria-label="Clear search">✕</button>
+        <div id="global-search-results" class="search-results-dropdown"></div>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="projects-hero">
+    <div class="container">
+      <h1>ELECTRONICS PROJECTS LAB</h1>
+      <h3 class="subtitle">Discover. Experiment. Build Something Amazing.</h3>
+      <p>20 practical, accuracy-checked electronics projects with clear wiring diagrams, step-by-step instructions, and honest lists of any additional components required.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="projects-toolbar" id="projects-toolbar">
+      <div class="filter-pills" id="project-filter-pills"></div>
+      <div class="projects-count" id="projects-count"></div>
+    </div>
+
+    <div class="projects-grid" id="projects-grid"></div>
+    <div class="project-detail-view" id="project-detail-view" style="display:none;"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© 2026 ELECTRONICS LAB — Electronics Projects Lab</span>
+      <span><a href="components.html">Components Library</a> • <a href="circuit-builder.html">Open Circuit Builder</a></span>
+    </div>
+  </footer>
+
+  <script src="data/fallback-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/svg-illustrations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>
+

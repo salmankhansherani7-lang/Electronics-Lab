@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELECTRONICS LAB — Learn Components. Explore Projects. Build Your Own Circuits.</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Electronics Lab Home">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="7" width="10" height="10" rx="2" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+            <circle cx="12" cy="12" r="2" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="brand-text">ELECTRONICS LAB</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="circuit-builder.html">Circuit Builder</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-search-wrap">
+        <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="global-search-input" class="nav-search-input" placeholder="Search components, projects..." autocomplete="off" aria-label="Global search" />
+        <button type="button" id="global-search-clear" class="nav-search-clear" aria-label="Clear search">✕</button>
+        <div id="global-search-results" class="search-results-dropdown"></div>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Interactive Educational Platform</span>
+          <h1>ELECTRONICS LAB</h1>
+          <h3 class="hero-subtitle">Learn Components. Explore Projects. Build Your Own Circuits.</h3>
+          <p class="hero-desc">
+            Welcome to your interactive electronics laboratory. Learn how electronic components work, explore practical projects, and design your own circuits in a virtual environment.
+          </p>
+          <div class="hero-actions">
+            <a href="circuit-builder.html" class="btn btn-primary">Launch Circuit Builder →</a>
+            <a href="components.html" class="btn btn-secondary">Explore 25 Components</a>
+            <a href="projects.html" class="btn btn-secondary">Browse 20 Projects</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-num">7</div>
+              <div class="stat-label">Component Categories</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">25</div>
+              <div class="stat-label">Interactive Component Guides</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">20</div>
+              <div class="stat-label">Guided Hands-On Projects</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Electronics Workbench Illustration">
+            <defs>
+              <pattern id="heroGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e6effc" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="4" y="4" width="452" height="312" rx="14" fill="url(#heroGrid)" stroke="#cde0fa" stroke-width="1.5"/>
+            <!-- Mini Breadboard -->
+            <rect x="148" y="42" width="200" height="122" rx="10" fill="#ffffff" stroke="#0866d9" stroke-width="2"/>
+            <rect x="158" y="99" width="180" height="8" rx="3" fill="#e2e8f0"/>
+            <!-- Resistor + LED on Breadboard -->
+            <rect x="190" y="64" width="48" height="16" rx="4" fill="#e6cfa3" stroke="#9a7b4f"/>
+            <line x1="176" y1="72" x2="190" y2="72" stroke="#64748b" stroke-width="3"/>
+            <line x1="238" y1="72" x2="262" y2="72" stroke="#64748b" stroke-width="3"/>
+            <circle cx="292" cy="72" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+            <circle cx="292" cy="72" r="24" fill="rgba(239,68,68,0.18)"/>
+            <!-- 3V Battery Pack -->
+            <rect x="28" y="92" width="84" height="104" rx="10" fill="#1e293b"/>
+            <rect x="38" y="102" width="64" height="36" rx="5" fill="#0866d9"/>
+            <rect x="38" y="146" width="64" height="36" rx="5" fill="#0866d9"/>
+            <text x="70" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1.5V</text>
+            <text x="70" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1.5V</text>
+            <!-- Wires -->
+            <path d="M112 120 C140 120, 145 72, 176 72" fill="none" stroke="#dc2626" stroke-width="4"/>
+            <path d="M112 164 C160 164, 292 210, 292 86" fill="none" stroke="#1e293b" stroke-width="4"/>
+            <!-- 130 Motor + Fan -->
+            <rect x="220" y="210" width="96" height="54" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <rect x="206" y="213" width="16" height="48" rx="4" fill="#0866d9"/>
+            <line x1="316" y1="237" x2="352" y2="237" stroke="#64748b" stroke-width="5"/>
+            <g transform="translate(362, 237)">
+              <ellipse cx="0" cy="-24" rx="7" ry="18" fill="#3b8ef3" stroke="#0866d9"/>
+              <ellipse cx="0" cy="24" rx="7" ry="18" fill="#3b8ef3" stroke="#0866d9"/>
+              <ellipse cx="-24" cy="0" rx="18" ry="7" fill="#3b8ef3" stroke="#0866d9"/>
+              <ellipse cx="24" cy="0" rx="18" ry="7" fill="#3b8ef3" stroke="#0866d9"/>
+              <circle cx="0" cy="0" r="8" fill="#0866d9"/>
+            </g>
+            <rect x="28" y="276" width="160" height="24" rx="12" fill="#e8f8f0" stroke="#b7ebc9"/>
+            <text x="108" y="292" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f9d58">● Simulation Ready (3.0V DC)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Three Pillars of Hands-On Electronics Learning</h2>
+          <p>Everything you need to go from identifying your first LED and resistor to simulating complete custom circuits.</p>
+        </div>
+        <div class="card-grid-3">
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3>1. Components Library</h3>
+            <p>Explore 7 organized categories and 25 individual component guides—each with unique diagrams, pin configuration rules, safety notes, and beginner experiments.</p>
+            <a href="components.html" class="btn btn-secondary btn-sm">Open Library →</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3>2. Electronics Projects Lab</h3>
+            <p>Build 20 step-by-step projects from Battery Polarity Indicators and Mini Desk Fans to Light-Activated Alarms and Electromagnet Strength Labs.</p>
+            <a href="projects.html" class="btn btn-secondary btn-sm">Explore 20 Projects →</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path>
+              </svg>
+            </div>
+            <h3>3. Virtual Circuit Builder</h3>
+            <p>Drag components onto an interactive grid canvas, route colored wires, run honest DC nodal simulation, save circuits locally, and export crisp PNGs.</p>
+            <a href="circuit-builder.html" class="btn btn-primary btn-sm">Open Workbench →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Component Categories Overview -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <h2>Complete Kit Component Categories</h2>
+          <p>Every component in your kit is documented individually—jump straight into any category below.</p>
+        </div>
+        <div class="card-grid-4">
+          <a href="components.html?id=mini-breadboard" class="card">
+            <span class="badge badge-blue" style="margin-bottom:10px;">Category 1</span>
+            <h4>Prototyping &amp; Connections</h4>
+            <p style="font-size:0.88rem;margin:0;color:var(--text-muted);">Mini Breadboard, M-M / M-F / F-F Jumper Wires, 10cm Hookup Wires, Alligator Clips.</p>
+          </a>
+          <a href="components.html?id=rocker-switch" class="card">
+            <span class="badge badge-blue" style="margin-bottom:10px;">Category 2</span>
+            <h4>Switching &amp; Sound</h4>
+            <p style="font-size:0.88rem;margin:0;color:var(--text-muted);">Rocker Switch and Piezo Buzzer (including Active vs Passive identification).</p>
+          </a>
+          <a href="components.html?id=red-led" class="card">
+            <span class="badge badge-blue" style="margin-bottom:10px;">Category 3</span>
+            <h4>LEDs &amp; Resistors</h4>
+            <p style="font-size:0.88rem;margin:0;color:var(--text-muted);">Red LED, Green LED, White LED, and 1kΩ Current-Limiting Resistor.</p>
+          </a>
+          <a href="components.html?id=transistor-bc754" class="card">
+            <span class="badge badge-blue" style="margin-bottom:10px;">Category 4</span>
+            <h4>Transistors &amp; Sensors</h4>
+            <p style="font-size:0.88rem;margin:0;color:var(--text-muted);">BC754 Transistor (verify marking), LDR Light Sensor, Touch Sensor Chip.</p>
+          </a>
+          <a href="components.html?id=battery-cells-1v5" class="card">
+            <span class="badge badge-blue" style="margin-bottom:10px;">Category 5</span>
+            <h4>Power Supply</h4>
+            <p style="font-size:0.88rem;margin:0;color:var(--text-muted);">1.5V Battery Cells, Single 1.5V Cell Holder, Double 3V Cell Holder.</p>
+          </a>
+          <a href="components.html?id=dc-motor-130" class="card">
+            <span class="badge badge-blue" style="margin-bottom:10px;">Category 6</span>
+            <h4>Motors &amp; Output Devices</h4>
+            <p style="font-size:0.88rem;margin:0;color:var(--text-muted);">130 DC Motor, 4-Blade Fan, 1.5V DC Bulb, and Bulb Holder.</p>
+          </a>
+          <a href="components.html?id=iron-nail" class="card">
+            <span class="badge badge-blue" style="margin-bottom:10px;">Category 7</span>
+            <h4>Electromagnetism &amp; Materials</h4>
+            <p style="font-size:0.88rem;margin:0;color:var(--text-muted);">Iron Nail, Insulated Copper Wire, and Steel Paperclips.</p>
+          </a>
+          <a href="circuit-builder.html?preset=led-3v" class="card" style="background:var(--primary-gradient);color:#ffffff;border:none;">
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#ffffff;margin-bottom:10px;">Interactive Demo</span>
+            <h4 style="color:#ffffff;">Try Starter Circuit</h4>
+            <p style="font-size:0.88rem;margin:0;color:#e0edff;">Load a ready-to-run 3V Red LED + 1kΩ Resistor circuit in the virtual workbench →</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety & Accuracy Notice -->
+    <section class="section">
+      <div class="container">
+        <div class="info-banner warning">
+          <div>
+            <strong>Safety &amp; Electronics Accuracy First:</strong>
+            All Electronics Lab projects operate strictly on safe low-voltage 1.5V–3V DC batteries—never household mains electricity. Always verify physical markings on your kit's transistor ("BC754") and Touch Sensor Chip before assuming pinouts, always pair LEDs with a current-limiting resistor, and pulse electromagnet coils only briefly to avoid overheating.
+            <a href="about.html" style="font-weight:700;margin-left:6px;">Read Full Safety Guide →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ELECTRONICS LAB</h4>
+          <p style="font-size:0.9rem;">An interactive educational platform for learning electronics components, building safe beginner projects, and experimenting in a virtual circuit workbench.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="components.html">Components Library</a></li>
+            <li><a href="projects.html">Projects Lab (20)</a></li>
+            <li><a href="circuit-builder.html">Virtual Circuit Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Quick Starter Circuits</h4>
+          <ul>
+            <li><a href="circuit-builder.html?preset=led-3v">3V Red LED + 1kΩ</a></li>
+            <li><a href="circuit-builder.html?preset=bulb-switch">1.5V Bulb + Switch</a></li>
+            <li><a href="circuit-builder.html?preset=motor-fan">130 Motor + Fan</a></li>
+            <li><a href="circuit-builder.html?preset=ldr-led">LDR Light Sensor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Standards &amp; Safety</h4>
+          <ul>
+            <li><a href="about.html">Safety Guidelines</a></li>
+            <li><a href="about.html#simulation-model">Simulation Model Docs</a></li>
+            <li><a href="components.html?id=transistor-bc754">Transistor Verification</a></li>
+            <li><a href="components.html?id=touch-sensor-chip">Touch IC Verification</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ELECTRONICS LAB — Interactive Educational Electronics Platform</span>
+        <span>Low-Voltage DC Educational Use Only (1.5V–3V)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/fallback-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

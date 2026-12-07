@@ -1,0 +1,857 @@
+{
+  "projects": [
+    {
+      "id": "project-1-battery-polarity-indicator",
+      "number": 1,
+      "title": "Battery Polarity Indicator",
+      "shortDescription": "A simple LED-based demonstration to understand battery polarity.",
+      "difficulty": "Beginner",
+      "estimatedTime": "10 mins",
+      "categories": ["Beginner", "LED Projects"],
+      "imageType": "proj-polarity",
+      "overview": "Learn how polarized diodes (LEDs) conduct current in only one direction by building a two-LED polarity tester that identifies positive (+) and negative (-) battery leads.",
+      "objective": "Verify the polarity of a 3V battery pack visually using Red and Green LEDs wired in anti-parallel with current-limiting protection.",
+      "requiredComponents": [
+        "Mini Breadboard",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Red LED",
+        "Green LED",
+        "1kΩ Resistor",
+        "Jumper Wires (Male-to-Male)"
+      ],
+      "additionalComponents": [
+        "None — can be built completely with your kit (optional: Alligator Clips for easy probing)."
+      ],
+      "diagramType": "proj-polarity",
+      "connectionExplanation": "Connect the Red LED and Green LED in anti-parallel (opposite directions) across the test nodes, with a 1kΩ resistor in series before the pair. When Test Probe A is '+' and Probe B is '-', current flows through one LED; when reversed, current flows through the opposite LED.",
+      "steps": [
+        "Insert two 1.5V cells into the Double 3V Cell Holder.",
+        "Place the 1kΩ resistor from Row 2 to Row 5 on the Mini Breadboard.",
+        "Insert the Green LED with Anode (+) in Row 5 and Cathode (-) in Row 8.",
+        "Insert the Red LED in anti-parallel: Cathode (-) in Row 5 and Anode (+) in Row 8.",
+        "Touch the 3V '+' lead to Row 2 and '-' lead to Row 8, then swap them."
+      ],
+      "workingPrinciple": "An LED only conducts when its Anode (+) is ~2V higher than its Cathode (-). Because the two LEDs point in opposite directions, forward polarity illuminates Green while reverse polarity illuminates Red, while the 1kΩ resistor safely limits current to ~1 mA.",
+      "expectedOutput": "Green LED lights for forward probe polarity; Red LED lights when the battery leads are reversed.",
+      "commonMistakes": [
+        "Forgetting the 1kΩ resistor—connecting an LED straight across 3V can damage it.",
+        "Using only a single 1.5V cell, which is below the ~2.0V LED turn-on voltage."
+      ],
+      "safetyPrecautions": [
+        "Keep the 1kΩ resistor in series at all times.",
+        "Do not test household outlets or high-voltage batteries."
+      ]
+    },
+    {
+      "id": "project-2-automatic-drawer-light",
+      "number": 2,
+      "title": "Automatic Drawer Light",
+      "shortDescription": "A light that automatically turns on when a drawer opens, using an appropriate switch arrangement.",
+      "difficulty": "Beginner",
+      "estimatedTime": "20 mins",
+      "categories": ["Beginner", "LED Projects"],
+      "imageType": "proj-drawer-light",
+      "overview": "Build an automatic illumination circuit that turns ON a White LED (or 1.5V bulb) when a drawer slides open and turns OFF when the drawer closes.",
+      "objective": "Understand how Normally-Closed (NC) limit switches or light-triggered LDR circuits automate everyday lighting.",
+      "requiredComponents": [
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "White LED",
+        "1kΩ Resistor",
+        "10cm Hookup Wires"
+      ],
+      "additionalComponents": [
+        "1x Normally-Closed (NC) Momentary Microswitch / Lever Limit Switch (required for true mechanical drawer open/close action — your kit's Rocker Switch is manual). Alternatively, use a lower-value resistor (e.g., 220Ω–330Ω) if you want brighter 3V White LED output than 1kΩ gives."
+      ],
+      "diagramType": "proj-drawer-light",
+      "connectionExplanation": "Wire the 3V Battery '+' through the Normally-Closed (COM and NC) terminals of a lever microswitch, then through a current-limiting resistor to the White LED Anode (+), and Cathode (-) back to Battery '-'. When the closed drawer presses the lever, the circuit opens (OFF); opening the drawer releases the lever and closes the loop (ON).",
+      "steps": [
+        "Mount the lever microswitch inside the back frame of a cardboard model drawer.",
+        "Wire Battery '+' to the microswitch COM terminal.",
+        "Wire the microswitch NC terminal to the resistor and White LED Anode (+).",
+        "Return the LED Cathode (-) to Battery '-'.",
+        "Test by sliding the drawer closed (lever pressed = OFF) and open (lever released = ON)."
+      ],
+      "workingPrinciple": "A Normally-Closed (NC) switch conducts electricity when untouched and breaks contact when pushed. Opening the drawer releases the spring lever, closing the DC path and lighting the LED.",
+      "expectedOutput": "White LED turns ON automatically as soon as the drawer opens and turns OFF cleanly when closed.",
+      "commonMistakes": [
+        "Wiring to the NO (Normally-Open) pin instead of NC, making the light turn ON when closed!",
+        "Omitting the series resistor on a White LED."
+      ],
+      "safetyPrecautions": [
+        "Use fresh 3V cells (~3.1V) for a ~3.0V White LED, and never connect to household AC power."
+      ]
+    },
+    {
+      "id": "project-3-touch-controlled-desk-light",
+      "number": 3,
+      "title": "Touch-Controlled Desk Light",
+      "shortDescription": "A touch-operated lighting demonstration using a suitable touch sensor circuit.",
+      "difficulty": "Intermediate",
+      "estimatedTime": "25 mins",
+      "categories": ["Intermediate", "LED Projects", "Sensor Projects"],
+      "imageType": "proj-touch-desk",
+      "overview": "Use your kit's Touch Sensor Chip (after verifying its exact IC marking and pin labels) to switch a desk light LED on and off with a fingertip.",
+      "objective": "Learn how to inspect a touch sensor IC's actual pinout, power it safely, and interface its output signal to an LED indicator or transistor-driven light.",
+      "requiredComponents": [
+        "Touch Sensor Chip",
+        "Mini Breadboard",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "White LED",
+        "1kΩ Resistor",
+        "Jumper Wires (Male-to-Female)"
+      ],
+      "additionalComponents": [
+        "Check your Touch Sensor Chip's physical marking first! If your module is a bare SMD chip without a breakout PCB, you will need a compatible breakout adapter/capacitor; if its output pin cannot source enough current for a bright lamp, add a verified NPN transistor driver + 220Ω/330Ω resistor."
+      ],
+      "diagramType": "proj-touch-desk",
+      "connectionExplanation": "First verify the printed VCC, GND, and OUT/I/O pins on your physical Touch Sensor Chip/module. Connect VCC to +3V, GND to 0V, and OUT through the 1kΩ resistor to the White LED Anode (+) and Cathode (-) back to GND.",
+      "steps": [
+        "Inspect the physical Touch Sensor Chip marking and PCB silkscreen—do NOT assume it is TTP223 without reading it.",
+        "Confirm its supply voltage range includes 3.0V DC.",
+        "Connect verified VCC and GND pins to the Double 3V Cell Holder via Mini Breadboard.",
+        "Wire the verified OUT pin -> 1kΩ resistor -> White LED Anode (+) -> Cathode (-) -> GND.",
+        "Touch the sensor pad to test momentary or toggle lighting behavior."
+      ],
+      "workingPrinciple": "Your finger increases the local capacitance of the sensor pad. The verified touch IC detects that tiny capacitance shift and drives its output pin HIGH (or toggles state), supplying current through the 1kΩ resistor to light the White LED.",
+      "expectedOutput": "Touching the sensor pad switches the desk LED ON (and OFF again if your IC is configured in toggle mode).",
+      "commonMistakes": [
+        "Assuming pin order without reading the chip/PCB labels—reversed VCC and GND damages touch ICs.",
+        "Trying to drive a 1.5V incandescent bulb directly from a low-current touch IC output pin."
+      ],
+      "safetyPrecautions": [
+        "Always verify the IC marking and voltage rating before connecting batteries.",
+        "Disconnect power whenever moving jumper wires."
+      ]
+    },
+    {
+      "id": "project-4-wire-continuity-tester",
+      "number": 4,
+      "title": "Wire Continuity Tester",
+      "shortDescription": "A simple device to test whether a wire or connection is continuous.",
+      "difficulty": "Beginner",
+      "estimatedTime": "15 mins",
+      "categories": ["Beginner", "LED Projects"],
+      "imageType": "proj-continuity",
+      "overview": "Build an essential troubleshooting tool that instantly tells you whether a wire, switch, fuse, or paperclip has an unbroken electrical path.",
+      "objective": "Understand open vs closed circuits and build a safe resistor-protected LED continuity probe.",
+      "requiredComponents": [
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Red LED",
+        "1kΩ Resistor",
+        "Alligator Clips"
+      ],
+      "additionalComponents": [
+        "None — 100% buildable from your core kit."
+      ],
+      "diagramType": "proj-continuity",
+      "connectionExplanation": "Wire Battery '+' -> 1kΩ Resistor -> Red LED Anode (+). Attach Probe 1 (alligator clip) to the LED Cathode (-) and Probe 2 (alligator clip) to Battery '-'. Leaving a gap between Probe 1 and Probe 2 makes the object under test complete the circuit!",
+      "steps": [
+        "Connect the 3V Battery '+' lead to one leg of the 1kΩ resistor.",
+        "Connect the other leg of the 1kΩ resistor to the Red LED Anode (+).",
+        "Attach an alligator clip lead to the Red LED Cathode (-) as Test Probe A.",
+        "Attach a second alligator clip lead to Battery '-' as Test Probe B.",
+        "Touch Probe A and Probe B together to self-test (LED lights), then clamp across a hookup wire, paperclip, or Rocker Switch."
+      ],
+      "workingPrinciple": "Current cannot cross the air gap between the open probes. When you clamp the probes onto a continuous metal conductor, the loop closes and ~1 mA flows through the resistor and LED, lighting it.",
+      "expectedOutput": "LED lights brightly when testing intact wires, bare metal paperclips, or an ON switch; stays dark on broken wires or plastic insulators.",
+      "commonMistakes": [
+        "Testing an active powered circuit! Always use a continuity tester ONLY on unpowered wires/components.",
+        "Omitting the 1kΩ resistor (touching probes together would short-circuit the LED)."
+      ],
+      "safetyPrecautions": [
+        "NEVER probe live/powered circuits or wall outlets with a continuity tester.",
+        "Keep the 1kΩ resistor in the loop at all times."
+      ]
+    },
+    {
+      "id": "project-5-portable-mini-desk-fan",
+      "number": 5,
+      "title": "Portable Mini Desk Fan",
+      "shortDescription": "A small battery-powered fan using the 130 DC motor and fan blade.",
+      "difficulty": "Beginner",
+      "estimatedTime": "15 mins",
+      "categories": ["Beginner", "Motor Projects"],
+      "imageType": "proj-desk-fan",
+      "overview": "Assemble a portable desktop cooling fan powered by two 1.5V batteries, switched cleanly with a Rocker Switch.",
+      "objective": "Learn how DC electrical energy converts to mechanical torque and airflow, and how switch placement controls a motor safely.",
+      "requiredComponents": [
+        "130 DC Motor",
+        "4-Blade Fan",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Rocker Switch",
+        "10cm Hookup Wires",
+        "Alligator Clips"
+      ],
+      "additionalComponents": [
+        "Cardboard, foam board, or recycled plastic cup stand + hot glue/tape to support the motor upright as a desk stand (optional mechanical mount)."
+      ],
+      "diagramType": "proj-desk-fan",
+      "connectionExplanation": "Connect Battery '+' -> Rocker Switch Pin 1, Rocker Switch Pin 2 -> Motor Terminal A, and Motor Terminal B -> Battery '-'. Press the 4-Blade Fan gently onto the 2 mm motor shaft.",
+      "steps": [
+        "Check your 130 DC Motor's voltage label to confirm 3V operation is within its rating.",
+        "Gently press the 4-Blade Fan hub straight onto the motor's 2 mm shaft, leaving ~1–2 mm gap from the motor body.",
+        "Wire the Double 3V Cell Holder '+' lead through the Rocker Switch to one motor tab.",
+        "Wire the second motor tab back to the 3V holder '-' lead.",
+        "Flip the Rocker Switch to 'I' and observe airflow direction (swap motor wires if it blows backward)."
+      ],
+      "workingPrinciple": "Direct current flows through the motor's internal copper rotor coils, interacting with permanent stator magnets to spin the shaft and push air via the angled fan blades.",
+      "expectedOutput": "The 4-Blade Fan spins smoothly when switched ON and creates a cool breeze.",
+      "commonMistakes": [
+        "Inserting a 1kΩ resistor in series with the motor—the high resistance starves the motor of current so it will not spin.",
+        "Pressing the fan hub too tightly against the motor housing, causing friction."
+      ],
+      "safetyPrecautions": [
+        "Keep fingers, hair, and loose wires away from spinning blades.",
+        "Never stall the spinning fan with your fingers while powered."
+      ]
+    },
+    {
+      "id": "project-6-magnetic-pickup-tool",
+      "number": 6,
+      "title": "Magnetic Pickup Tool",
+      "shortDescription": "Create a simple electromagnet using an iron nail and insulated copper wire to pick up paperclips.",
+      "difficulty": "Beginner",
+      "estimatedTime": "20 mins",
+      "categories": ["Beginner", "Electromagnet Projects"],
+      "imageType": "proj-pickup-tool",
+      "overview": "Wind an insulated copper coil around an iron nail to build a controllable electromagnet capable of lifting and releasing steel paperclips.",
+      "objective": "Demonstrate Oersted's electromagnetism principle: electric current creates a magnetic field concentrated by a ferromagnetic iron core.",
+      "requiredComponents": [
+        "Iron Nail",
+        "Copper Wire",
+        "Paperclips",
+        "Single 1.5V Cell Holder",
+        "1.5V Battery Cells (1x)",
+        "Rocker Switch",
+        "Alligator Clips"
+      ],
+      "additionalComponents": [
+        "Small piece of sandpaper or craft blade (for teacher/adult-supervised scraping of enamel insulation off only the two wire tips) + electrical tape to secure coil windings."
+      ],
+      "diagramType": "proj-pickup-tool",
+      "connectionExplanation": "Wind 40–60 tight turns of INSULATED (enamelled) copper wire around the Iron Nail. Scrape enamel off ~1 cm at both ends only. Wire Single 1.5V Cell Holder '+' -> Rocker Switch -> Coil End 1, and Coil End 2 -> Cell Holder '-'.",
+      "steps": [
+        "Wrap 50 neat adjacent turns of insulated copper wire tightly around the Iron Nail shaft (leave ~8 cm free leads at both ends).",
+        "Secure the windings with a wrap of tape so they do not unravel.",
+        "Sand/scrape the thin clear enamel coating off the final 1 cm of BOTH wire tips until shiny bare copper appears.",
+        "Wire the coil in series with the Rocker Switch and Single 1.5V Cell Holder using alligator clips.",
+        "Switch ON briefly (max 5–10 seconds), dip the nail tip into steel paperclips, lift them, then switch OFF to release!"
+      ],
+      "workingPrinciple": "Current circulating around the coil creates a magnetic field along the nail's axis. The soft iron core amplifies the field, turning the nail into a temporary magnet until the switch breaks the current.",
+      "expectedOutput": "The nail picks up several paperclips while switched ON and drops them when switched OFF.",
+      "commonMistakes": [
+        "Forgetting to scrape the clear enamel off the two wire ends—nothing happens because enamel insulates!",
+        "Using bare uninsulated copper wire—turns short-circuit directly through the metal nail.",
+        "Leaving the switch ON continuously, draining the cell and overheating the coil."
+      ],
+      "safetyPrecautions": [
+        "HEAT & SHORT-CIRCUIT WARNING: Electromagnet coils have very low resistance (<1 Ω) and heat up quickly! Energize ONLY for short 5–10 second pulses, then switch OFF to cool.",
+        "Never use bare uninsulated wire on the nail, and never connect coils to wall mains."
+      ]
+    },
+    {
+      "id": "project-7-led-colour-comparison-station",
+      "number": 7,
+      "title": "LED Colour Comparison Station",
+      "shortDescription": "Compare red, green, and white LEDs.",
+      "difficulty": "Beginner",
+      "estimatedTime": "15 mins",
+      "categories": ["Beginner", "LED Projects"],
+      "imageType": "proj-led-compare",
+      "overview": "Mount Red, Green, and White LEDs side-by-side on a Mini Breadboard to observe differences in brightness, color spectrum, and semiconductor forward voltage.",
+      "objective": "Understand that different LED colors require different minimum forward voltages (~2.0V Red, ~2.2V Green, ~3.0V White).",
+      "requiredComponents": [
+        "Mini Breadboard",
+        "Red LED",
+        "Green LED",
+        "White LED",
+        "1kΩ Resistor",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Jumper Wires (Male-to-Male)"
+      ],
+      "additionalComponents": [
+        "2 extra 1kΩ resistors (total 3 resistors) so all three LEDs can run safely in parallel simultaneously! (With only 1 resistor in the kit, test one LED at a time or never wire different-color LEDs directly in parallel sharing one resistor, because the lowest-Vf Red LED will hog all the current!)"
+      ],
+      "diagramType": "proj-led-compare",
+      "connectionExplanation": "Give EACH LED its own individual 1kΩ series resistor in its own parallel branch from +3V to 0V. Why? Red LEDs (~2.0V) turn on at a lower voltage than White LEDs (~3.0V); sharing a single resistor causes the Red LED to clamp the voltage at ~2.0V so the White LED stays completely dark!",
+      "steps": [
+        "Set up a +3V row and 0V (GND) row on the Mini Breadboard.",
+        "Branch 1: +3V -> 1kΩ Resistor 1 -> Red LED (+ to -) -> 0V.",
+        "Branch 2: +3V -> 1kΩ Resistor 2 -> Green LED (+ to -) -> 0V.",
+        "Branch 3: +3V -> 1kΩ Resistor 3 -> White LED (+ to -) -> 0V.",
+        "Compare brightness under 3V (if your kit includes only one 1kΩ resistor, plug the Red, Green, and White LEDs one at a time into the single resistor test slot)."
+      ],
+      "workingPrinciple": "Each LED semiconductor bandgap determines both photon color (wavelength) and forward voltage drop. At 3.0V with 1kΩ, Red has ~1.0V left across the resistor (~1.0 mA), Green ~0.8V (~0.8 mA), and White ~0–0.2V (very dim unless fresh >3.0V cells or 4.5V is used).",
+      "expectedOutput": "Red glows brightest at 3V with 1kΩ, Green glows clearly, and White is faintest near its ~3.0V threshold.",
+      "commonMistakes": [
+        "Putting Red, Green, and White LEDs in parallel sharing a single resistor—the Red LED steals all current and prevents White from lighting."
+      ],
+      "safetyPrecautions": [
+        "Never omit current-limiting resistors across a 3V supply."
+      ]
+    },
+    {
+      "id": "project-8-light-activated-security-alarm",
+      "number": 8,
+      "title": "Light-Activated Security Alarm",
+      "shortDescription": "Use an LDR to demonstrate an alarm triggered by changing light conditions.",
+      "difficulty": "Intermediate",
+      "estimatedTime": "30 mins",
+      "categories": ["Intermediate", "Sensor Projects"],
+      "imageType": "proj-light-alarm",
+      "overview": "Create a security alarm inside a dark drawer or box that sounds an Active Piezo Buzzer when unauthorized light enters and hits the LDR Light Sensor.",
+      "objective": "Combine an LDR + 1kΩ voltage divider with a verified transistor switch to trigger an audible buzzer on light exposure.",
+      "requiredComponents": [
+        "Mini Breadboard",
+        "LDR Light Sensor",
+        "1kΩ Resistor",
+        "BC754 Transistor",
+        "Piezo Buzzer",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Jumper Wires (Male-to-Male)"
+      ],
+      "additionalComponents": [
+        "1x 10kΩ resistor or potentiometer (recommended to tune the light trigger threshold cleanly) + verify your BC754 transistor marking/pinout and confirm your Piezo Buzzer is an Active DC type before wiring!"
+      ],
+      "diagramType": "proj-light-alarm",
+      "connectionExplanation": "Build a voltage divider between +3V and GND using the LDR (top, to +3V) and a resistor (bottom, to GND). Connect the divider midpoint through a 1kΩ Base resistor to the verified Base pin of an NPN transistor, whose Collector-Emitter path switches the Active Piezo Buzzer '-' terminal to GND.",
+      "steps": [
+        "VERIFY FIRST: Inspect your transistor's physical marking to confirm NPN type and exact C-B-E pinout, and confirm your Piezo Buzzer is an Active DC buzzer.",
+        "Connect the LDR between +3V and the divider midpoint node.",
+        "Connect the threshold resistor (1kΩ–10kΩ) between the midpoint node and GND.",
+        "Wire midpoint -> 1kΩ Base resistor -> verified Transistor Base.",
+        "Wire +3V -> Active Buzzer '+' -> Active Buzzer '-' -> verified Collector, and verified Emitter -> GND.",
+        "Cover the LDR (dark = silent), then uncover or shine a flashlight (light = alarm sounds!)."
+      ],
+      "workingPrinciple": "In darkness, the LDR has high resistance (~100 kΩ), keeping the divider midpoint near 0V so the transistor stays OFF. In bright light, LDR resistance drops sharply, raising the Base voltage above ~0.7V and switching the transistor ON to sound the active buzzer.",
+      "expectedOutput": "The alarm stays silent in a dark drawer/box and beeps immediately when exposed to room light or a flashlight.",
+      "commonMistakes": [
+        "Wiring the transistor without verifying its physical marking and pin order.",
+        "Using a Passive buzzer instead of an Active DC buzzer (a passive buzzer only clicks once)."
+      ],
+      "safetyPrecautions": [
+        "Verify transistor pinout and buzzer polarity before connecting the 3V battery."
+      ]
+    },
+    {
+      "id": "project-9-emergency-backup-lantern",
+      "number": 9,
+      "title": "Emergency Backup Lantern",
+      "shortDescription": "Build a simple battery-powered emergency light.",
+      "difficulty": "Beginner",
+      "estimatedTime": "15 mins",
+      "categories": ["Beginner", "LED Projects"],
+      "imageType": "proj-lantern",
+      "overview": "Construct a reliable portable emergency lantern using either the 1.5V DC Bulb in its Bulb Holder (1.5V supply) or a White LED with resistor (3V supply).",
+      "objective": "Learn how to match lamp voltage ratings properly to battery holders and wire a clean switched lantern.",
+      "requiredComponents": [
+        "1.5V DC Bulb",
+        "Bulb Holder",
+        "Single 1.5V Cell Holder",
+        "1.5V Battery Cells (1x)",
+        "Rocker Switch",
+        "10cm Hookup Wires"
+      ],
+      "additionalComponents": [
+        "Optional: Plastic bottle top/paper cone diffuser reflector for lantern housing. (If building the White LED version instead of the 1.5V Bulb version, use the Double 3V Cell Holder + White LED + 220Ω–330Ω additional resistor for brighter output.)"
+      ],
+      "diagramType": "proj-lantern",
+      "connectionExplanation": "For the 1.5V Bulb version: wire Single 1.5V Cell Holder '+' -> Rocker Switch -> Bulb Holder Terminal 1 -> Bulb Holder Terminal 2 -> Cell Holder '-'.",
+      "steps": [
+        "Insert one 1.5V battery cell into the Single 1.5V Cell Holder.",
+        "Screw the 1.5V DC Bulb gently into the Bulb Holder.",
+        "Attach 10cm hookup wires under both Bulb Holder screw terminals.",
+        "Wire the Rocker Switch in series between the cell holder '+' wire and the Bulb Holder.",
+        "Close the loop back to the cell holder '-' wire and switch ON."
+      ],
+      "workingPrinciple": "Closing the Rocker Switch completes a 1.5V DC loop through the bulb's tungsten filament, heating it to produce warm omnidirectional emergency light.",
+      "expectedOutput": "Flipping the Rocker Switch lights the lantern steadily; flipping it off saves battery.",
+      "commonMistakes": [
+        "Powering the 1.5V bulb with the 3V Double Cell Holder—this over-volts and burns out the filament."
+      ],
+      "safetyPrecautions": [
+        "Match 1.5V bulb strictly with 1.5V supply.",
+        "Handle the small glass bulb gently."
+      ]
+    },
+    {
+      "id": "project-10-touch-activated-alert-button",
+      "number": 10,
+      "title": "Touch-Activated Alert Button",
+      "shortDescription": "Use a suitable touch sensor and buzzer.",
+      "difficulty": "Intermediate",
+      "estimatedTime": "25 mins",
+      "categories": ["Intermediate", "Sensor Projects"],
+      "imageType": "proj-touch-alert",
+      "overview": "Build a modern solid-state doorbell or help-call button using the Touch Sensor Chip to activate an Active Piezo Buzzer.",
+      "objective": "Learn why low-current sensor ICs often need an NPN transistor buffer stage to safely drive audible buzzers.",
+      "requiredComponents": [
+        "Touch Sensor Chip",
+        "Active Piezo Buzzer",
+        "BC754 Transistor",
+        "1kΩ Resistor",
+        "Mini Breadboard",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Jumper Wires (Male-to-Female)"
+      ],
+      "additionalComponents": [
+        "Verify BOTH the Touch Sensor Chip marking (VCC/GND/OUT) and BC754 transistor marking (C-B-E) physically before powering! Confirm your Piezo Buzzer is an Active DC type."
+      ],
+      "diagramType": "proj-touch-alert",
+      "connectionExplanation": "Power the verified Touch Sensor Chip from +3V and GND. Feed its OUT pin through a 1kΩ resistor into the Base of your verified NPN transistor. Wire the Active Buzzer between +3V and the transistor Collector, with Emitter to GND.",
+      "steps": [
+        "Inspect and verify your Touch Sensor Chip's pin labels (VCC, GND, OUT) and your transistor's physical part marking.",
+        "Verify your Piezo Buzzer is Active (beeps continuously on 3V).",
+        "Wire Touch VCC -> +3V and Touch GND -> 0V.",
+        "Wire Touch OUT -> 1kΩ resistor -> verified Transistor Base.",
+        "Wire +3V -> Active Buzzer '+' -> Buzzer '-' -> verified Collector, and verified Emitter -> 0V.",
+        "Touch the sensor pad to sound the alert."
+      ],
+      "workingPrinciple": "Touching the pad sets the sensor IC output HIGH (~3V), sending a tiny ~2 mA current through the 1kΩ resistor into the transistor Base. The transistor acts as an electronic amplifier switch, letting full ~20 mA buzzer current flow safely without overloading the touch IC.",
+      "expectedOutput": "Touching the pad produces a crisp audible alert from the piezo buzzer.",
+      "commonMistakes": [
+        "Connecting a buzzer directly to a fragile touch IC output without checking max output current.",
+        "Assuming unverified pinouts on the touch IC or transistor."
+      ],
+      "safetyPrecautions": [
+        "Double-check VCC/GND polarity on both the touch IC and active buzzer before inserting batteries."
+      ]
+    },
+    {
+      "id": "project-11-simple-battery-status-demonstrator",
+      "number": 11,
+      "title": "Simple Battery Status Demonstrator",
+      "shortDescription": "Demonstrate battery voltage using an appropriate measurement or indicator circuit.",
+      "difficulty": "Intermediate",
+      "estimatedTime": "25 mins",
+      "categories": ["Intermediate", "LED Projects"],
+      "imageType": "proj-battery-status",
+      "overview": "Use the different forward-voltage thresholds of Red (~2.0V) and White (~3.0V) LEDs (or a multimeter) to demonstrate strong vs weak battery voltage levels.",
+      "objective": "Observe how LED turn-on thresholds naturally act as simple voltage indicators and compare against actual multimeter voltage readings.",
+      "requiredComponents": [
+        "Mini Breadboard",
+        "Red LED",
+        "White LED",
+        "1kΩ Resistor",
+        "Double 3V Cell Holder",
+        "Single 1.5V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Jumper Wires (Male-to-Male)"
+      ],
+      "additionalComponents": [
+        "1 extra 1kΩ resistor (if running Red and White indicators simultaneously) + Optional Digital Multimeter (recommended for exact voltage measurement)."
+      ],
+      "diagramType": "proj-battery-status",
+      "connectionExplanation": "Wire two separate branches from the test battery terminals: Branch 1 = 1kΩ Resistor + Red LED (~2.0V threshold); Branch 2 = 1kΩ Resistor + White LED (~3.0V threshold). Test a 1.5V cell vs fresh 3V pack vs partially drained pack.",
+      "steps": [
+        "Build Branch 1 (1kΩ + Red LED) and Branch 2 (1kΩ + White LED) in parallel on the Mini Breadboard.",
+        "Connect the Single 1.5V Cell Holder: both LEDs stay OFF (< 2.0V).",
+        "Connect a weak ~2.4V pair (or two older cells): Red lights up, White stays OFF.",
+        "Connect fresh 3V cells (~3.1V): BOTH Red and White LEDs light up!"
+      ],
+      "workingPrinciple": "Because a Red LED conducts near ~2.0V and a White LED requires ~2.8–3.1V, the pair creates a crude two-step voltage threshold indicator without any complex IC.",
+      "expectedOutput": "Neither LED lights at 1.5V; Red alone indicates ~2.0–2.7V; both Red and White indicate ~3.0V+.",
+      "commonMistakes": [
+        "Sharing one resistor between Red and White LEDs (Red clamps voltage to ~2V so White never lights)."
+      ],
+      "safetyPrecautions": [
+        "Always use a series resistor on each LED branch and stay within low-voltage battery packs."
+      ]
+    },
+    {
+      "id": "project-12-mini-vibration-demonstrator",
+      "number": 12,
+      "title": "Mini Vibration Demonstrator",
+      "shortDescription": "Use a DC motor to demonstrate vibration.",
+      "difficulty": "Beginner",
+      "estimatedTime": "15 mins",
+      "categories": ["Beginner", "Motor Projects"],
+      "imageType": "proj-vibration",
+      "overview": "Discover how smartphone haptic motors and game-controller rumble packs work by adding a tiny off-center weight to a 130 DC Motor.",
+      "objective": "Understand eccentric rotating mass (ERM) vibration powered by a simple switched DC motor loop.",
+      "requiredComponents": [
+        "130 DC Motor",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Rocker Switch",
+        "Alligator Clips",
+        "10cm Hookup Wires"
+      ],
+      "additionalComponents": [
+        "Small piece of eraser, cork, or masking-tape flag (to act as a lightweight off-center weight on the shaft) + cardboard cup/plate to amplify the buzz."
+      ],
+      "diagramType": "proj-vibration",
+      "connectionExplanation": "Wire Double 3V Cell Holder '+' -> Rocker Switch -> 130 DC Motor Terminal 1, and Motor Terminal 2 -> Holder '-'. Attach a tiny lightweight off-center tape/eraser tab securely onto the 2 mm shaft.",
+      "steps": [
+        "Press a small, securely taped off-center weight (like a tiny ~5 mm eraser piece wrapped tightly with tape) onto the 130 DC Motor shaft.",
+        "Wire the motor in series with the Rocker Switch and 3V battery holder.",
+        "Place the motor gently on a hollow cardboard box or table (hold wires clear).",
+        "Switch ON briefly and feel/hear the mechanical vibration!"
+      ],
+      "workingPrinciple": "Spinning an unbalanced (eccentric) mass creates centrifugal force pulling outward in a rotating direction, shaking the motor casing rapidly—the exact mechanism inside mobile phone vibration motors.",
+      "expectedOutput": "The motor vibrates noticeably when switched ON and stops immediately when switched OFF.",
+      "commonMistakes": [
+        "Attaching a heavy or loose object that flies off—use only a tiny, well-secured lightweight piece of tape or soft foam."
+      ],
+      "safetyPrecautions": [
+        "Keep weight tiny and tightly secured, wear eye protection if experimenting with spinning attachments, and keep fingers clear of the shaft."
+      ]
+    },
+    {
+      "id": "project-13-day-and-night-indicator",
+      "number": 13,
+      "title": "Day and Night Indicator",
+      "shortDescription": "Use an LDR to distinguish bright and dark conditions.",
+      "difficulty": "Beginner",
+      "estimatedTime": "15 mins",
+      "categories": ["Beginner", "LED Projects", "Sensor Projects"],
+      "imageType": "proj-day-night",
+      "overview": "Build a direct visual light-level indicator where an LED shines brightly in daylight and fades out in darkness using an LDR.",
+      "objective": "Demonstrate how a photoresistor's resistance drops in bright light and rises in darkness.",
+      "requiredComponents": [
+        "Mini Breadboard",
+        "LDR Light Sensor",
+        "Green LED",
+        "1kΩ Resistor",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Jumper Wires (Male-to-Male)"
+      ],
+      "additionalComponents": [
+        "None — 100% buildable with your core kit."
+      ],
+      "diagramType": "proj-day-night",
+      "connectionExplanation": "Wire +3V -> 1kΩ Resistor -> LDR -> Green LED Anode (+) -> Cathode (-) -> 0V. The 1kΩ resistor protects the LED when bright sunlight drops the LDR's resistance very low.",
+      "steps": [
+        "Connect the Double 3V Cell Holder '+' to Row 1 on the Mini Breadboard.",
+        "Place the 1kΩ resistor from Row 1 to Row 4.",
+        "Insert the LDR (non-polarized) from Row 4 to Row 7.",
+        "Insert the Green LED with Anode (+) in Row 7 and Cathode (-) in Row 10.",
+        "Connect Row 10 back to the battery '-' wire.",
+        "Test under bright room light / flashlight ('Day' = LED ON) and cover the LDR with a cup ('Night' = LED OFF)."
+      ],
+      "workingPrinciple": "Total series resistance equals 1kΩ + R_LDR. In bright light, R_LDR falls to ~500 Ω (total ~1.5 kΩ), letting ~0.5–1 mA light the Green LED. In darkness, R_LDR jumps above ~100 kΩ, choking current to microamps so the LED goes dark.",
+      "expectedOutput": "Green LED shines in bright light and turns off when the LDR is shaded or covered.",
+      "commonMistakes": [
+        "Leaving out the 1kΩ protection resistor—under direct sunlight, LDR resistance can drop enough to pass too much current through the LED."
+      ],
+      "safetyPrecautions": [
+        "Always keep the 1kΩ resistor in series with the LDR and LED."
+      ]
+    },
+    {
+      "id": "project-14-door-open-warning-system",
+      "number": 14,
+      "title": "Door-Open Warning System",
+      "shortDescription": "Use a switch and buzzer to demonstrate an open-door warning.",
+      "difficulty": "Beginner",
+      "estimatedTime": "20 mins",
+      "categories": ["Beginner", "Sensor Projects"],
+      "imageType": "proj-door-warning",
+      "overview": "Build a door-ajar alert chime that sounds a Piezo Buzzer when a door is opened and silences when shut.",
+      "objective": "Combine a series switch loop with an active acoustic warning device.",
+      "requiredComponents": [
+        "Active Piezo Buzzer",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "10cm Hookup Wires",
+        "Alligator Clips"
+      ],
+      "additionalComponents": [
+        "1x Normally-Closed (NC) magnetic reed switch + magnet OR lever microswitch for automatic door-triggered switching (or use your kit's Rocker Switch for a manual door-sensor demonstration); confirm your Piezo Buzzer is Active DC type."
+      ],
+      "diagramType": "proj-door-warning",
+      "connectionExplanation": "Wire +3V -> Switch (or NC door switch) -> Active Piezo Buzzer '+' -> Buzzer '-' -> 0V.",
+      "steps": [
+        "Verify your Piezo Buzzer is Active DC type and locate its '+' and '-' pins.",
+        "Mount the switch at a model cardboard door frame (closed door presses/opens the NC contact; or use Rocker Switch manually to simulate the door sensor).",
+        "Wire +3V through the switch to Buzzer '+' and return Buzzer '-' to 0V.",
+        "Open the model door (or toggle switch) to trigger the warning beep."
+      ],
+      "workingPrinciple": "When the door opens, the switch contacts close, applying +3V DC across the active buzzer's internal oscillator to generate a loud warning tone.",
+      "expectedOutput": "Opening the door immediately sounds the warning buzzer; closing the door silences it.",
+      "commonMistakes": [
+        "Reversing '+' and '-' on the active buzzer.",
+        "Using a passive buzzer directly across DC."
+      ],
+      "safetyPrecautions": [
+        "Observe buzzer polarity and avoid placing loud buzzers directly against ears."
+      ]
+    },
+    {
+      "id": "project-15-electromagnet-strength-experiment",
+      "number": 15,
+      "title": "Electromagnet Strength Experiment",
+      "shortDescription": "Explore how coil turns and current affect electromagnet strength.",
+      "difficulty": "Intermediate",
+      "estimatedTime": "30 mins",
+      "categories": ["Intermediate", "Electromagnet Projects"],
+      "imageType": "proj-emag-strength",
+      "overview": "Conduct a controlled scientific experiment measuring how coil turn count (20 vs 40 vs 60 turns) and voltage (1.5V vs 3V) change how many paperclips an electromagnet lifts.",
+      "objective": "Verify experimentally that magnetic field strength is proportional to ampere-turns (N × I).",
+      "requiredComponents": [
+        "Iron Nail",
+        "Copper Wire",
+        "Paperclips",
+        "Single 1.5V Cell Holder",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Rocker Switch",
+        "Alligator Clips"
+      ],
+      "additionalComponents": [
+        "Sandpaper to clean enamel off wire tips + notebook/pen to record paperclip counts across trials."
+      ],
+      "diagramType": "proj-emag-strength",
+      "connectionExplanation": "Wind an insulated copper coil around the Iron Nail, scrape only the two ends, and wire through a Rocker Switch to either the 1.5V holder or 3V holder (brief pulses only!).",
+      "steps": [
+        "Trial A: Wind 20 neat turns of insulated copper wire on the Iron Nail, scrape tips, pulse 1.5V for 4 seconds, and count paperclips lifted.",
+        "Wait 15 seconds for cool-down. Trial B: Add 20 more turns (40 total) in the same direction, pulse 1.5V for 4 seconds, and record paperclips lifted.",
+        "Wait 15 seconds. Trial C: Wind 60 total turns, pulse 1.5V for 4 seconds, and record count.",
+        "Wait 30 seconds. Optional Trial D (brief 3-second pulse): Test 60 turns with 3V (higher current) and compare count—watch coil warmth closely!"
+      ],
+      "workingPrinciple": "Magnetic flux density inside a solenoid coil increases with both the number of turns (N) and electric current (I = V / R_coil). More turns or higher voltage lifts more steel paperclips.",
+      "expectedOutput": "60 turns lifts more paperclips than 40 turns, which lifts more than 20 turns; 3V lifts more than 1.5V.",
+      "commonMistakes": [
+        "Winding the second layer in the opposite direction (canceling magnetic field!).",
+        "Leaving power ON between trials—causes heat buildup and drains cells so later trials appear weaker."
+      ],
+      "safetyPrecautions": [
+        "HEAT & SHORT-CIRCUIT WARNING: Pulse power for ONLY 3–5 seconds per trial and allow cooling between runs, especially at 3V!",
+        "Use insulated (enamelled) copper wire only."
+      ]
+    },
+    {
+      "id": "project-16-mini-traffic-light-model",
+      "number": 16,
+      "title": "Mini Traffic Light Model",
+      "shortDescription": "Use red, green, and other suitable LEDs to demonstrate traffic signals.",
+      "difficulty": "Intermediate",
+      "estimatedTime": "25 mins",
+      "categories": ["Intermediate", "LED Projects"],
+      "imageType": "proj-traffic-light",
+      "overview": "Build a manually switched miniature traffic light intersection model displaying Stop (Red), Caution (Amber/White), and Go (Green) signals.",
+      "objective": "Practice multi-branch LED wiring with individual current-limiting resistors and signal selection.",
+      "requiredComponents": [
+        "Mini Breadboard",
+        "Red LED",
+        "Green LED",
+        "White LED",
+        "1kΩ Resistor",
+        "Rocker Switch",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Jumper Wires (Male-to-Male)"
+      ],
+      "additionalComponents": [
+        "1x Yellow/Amber LED (recommended instead of White for realistic 'Caution' color) + 2 extra 1kΩ resistors (or 1x 3-position rotary/slide selector switch or pushbuttons to switch Red / Yellow / Green individually)."
+      ],
+      "diagramType": "proj-traffic-light",
+      "connectionExplanation": "Give each LED branch its own 1kΩ series resistor and switch input from +3V so you can energize Red, Caution (Yellow/White), or Green independently without cross-clamping.",
+      "steps": [
+        "Arrange Red, Yellow (or White), and Green LEDs vertically on the Mini Breadboard.",
+        "Connect each LED's Cathode (-) to the common 0V rail.",
+        "Connect a 1kΩ resistor to each LED's Anode (+).",
+        "Use a selector jumper or switches from +3V to activate Stop (Red), Caution, and Go (Green) signals in sequence."
+      ],
+      "workingPrinciple": "Each signal branch forms an independent series resistor + LED circuit across 3V, ensuring consistent safe current regardless of which signal is active.",
+      "expectedOutput": "You can cleanly step through Red -> Caution -> Green signals just like a traffic pole.",
+      "commonMistakes": [
+        "Sharing one resistor across multiple LED colors at the same time."
+      ],
+      "safetyPrecautions": [
+        "Always use a resistor on every LED branch."
+      ]
+    },
+    {
+      "id": "project-17-cooling-fan-status-indicator",
+      "number": 17,
+      "title": "Cooling Fan Status Indicator",
+      "shortDescription": "Demonstrate a motor-powered cooling fan with an LED status indicator.",
+      "difficulty": "Intermediate",
+      "estimatedTime": "20 mins",
+      "categories": ["Intermediate", "Motor Projects", "LED Projects"],
+      "imageType": "proj-fan-status",
+      "overview": "Combine a 130 DC Motor + 4-Blade Fan with a parallel Green LED + 1kΩ status lamp controlled by a single Rocker Switch.",
+      "objective": "Understand parallel loads: how a high-current motor branch and a low-current resistor+LED branch share the same switched 3V bus.",
+      "requiredComponents": [
+        "130 DC Motor",
+        "4-Blade Fan",
+        "Green LED",
+        "1kΩ Resistor",
+        "Rocker Switch",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Mini Breadboard",
+        "Alligator Clips"
+      ],
+      "additionalComponents": [
+        "Optional: 1x flyback diode (e.g., 1N4007) placed in reverse-parallel across the motor terminals to suppress inductive turn-off voltage spikes when protecting sensitive LEDs."
+      ],
+      "diagramType": "proj-fan-status",
+      "connectionExplanation": "Wire +3V through the Rocker Switch to create a switched +3V node. Branch A goes directly to the 130 DC Motor -> 0V. Branch B goes through the 1kΩ Resistor -> Green LED Anode (+) -> Cathode (-) -> 0V.",
+      "steps": [
+        "Press the 4-Blade Fan onto the 130 DC Motor shaft.",
+        "Wire Double 3V Cell Holder '+' -> Rocker Switch Pin 1.",
+        "From Rocker Switch Pin 2, split into two parallel paths: Path A to the 130 DC Motor, and Path B to the 1kΩ resistor + Green LED.",
+        "Connect both the motor's second tab and LED Cathode (-) back to 0V.",
+        "Flip the switch ON: the Green LED lights up at the exact moment the cooling fan spins!"
+      ],
+      "workingPrinciple": "Because the motor and LED+resistor branches are wired in parallel after the switch, both receive 3V simultaneously without starving the motor (as series wiring through 1kΩ would) and without over-currenting the LED.",
+      "expectedOutput": "Flipping the switch turns ON both the spinning fan and the Green status LED simultaneously.",
+      "commonMistakes": [
+        "Wiring the 1kΩ resistor + LED IN SERIES with the motor—this stops the motor from spinning."
+      ],
+      "safetyPrecautions": [
+        "Keep hands clear of spinning fan blades and observe LED polarity."
+      ]
+    },
+    {
+      "id": "project-18-reverse-polarity-demonstrator",
+      "number": 18,
+      "title": "Reverse Polarity Demonstrator",
+      "shortDescription": "Demonstrate how reversing battery connections affects polarity-sensitive components.",
+      "difficulty": "Intermediate",
+      "estimatedTime": "20 mins",
+      "categories": ["Intermediate", "LED Projects", "Motor Projects"],
+      "imageType": "proj-reverse-polarity",
+      "overview": "Safely compare how non-polarized parts (1.5V Bulb, 1kΩ Resistor), bidirectional polarized motors (130 DC Motor), and unidirectional diodes (Red LED) react when battery polarity is flipped.",
+      "objective": "Develop deep intuition for polarity sensitivity across different component families without damaging fragile ICs.",
+      "requiredComponents": [
+        "Red LED",
+        "1kΩ Resistor",
+        "130 DC Motor",
+        "1.5V DC Bulb",
+        "Bulb Holder",
+        "Single 1.5V Cell Holder",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Alligator Clips"
+      ],
+      "additionalComponents": [
+        "None — 100% buildable from your core kit."
+      ],
+      "diagramType": "proj-reverse-polarity",
+      "connectionExplanation": "Test three separate safe circuits in forward and reversed battery lead orientation: (1) 1.5V Bulb on 1.5V; (2) 130 DC Motor on 3V; (3) 1kΩ Resistor + Red LED on 3V.",
+      "steps": [
+        "Test 1 (Bulb at 1.5V): Connect Single 1.5V holder to Bulb Holder forward, then swap leads. Observe identical glow.",
+        "Test 2 (Motor at 3V): Connect 3V holder to 130 DC Motor forward, observe spin direction, then swap leads. Observe reversed spin!",
+        "Test 3 (LED at 3V): Connect 3V holder to 1kΩ + Red LED forward (lights), then swap leads (stays completely OFF—blocks reverse current!)."
+      ],
+      "workingPrinciple": "Resistors and incandescent filaments conduct symmetrically regardless of current direction. A permanent-magnet DC motor reverses torque direction when current reverses. An LED is a one-way P-N diode valve that blocks reverse current (up to its breakdown limit).",
+      "expectedOutput": "Bulb lights both ways; Motor reverses spin direction; LED lights only in forward polarity.",
+      "commonMistakes": [
+        "Never test reverse polarity on Active Piezo Buzzers, Touch Sensor Chips, or Transistors—they can be permanently damaged!"
+      ],
+      "safetyPrecautions": [
+        "Perform reverse-polarity demonstrations ONLY on the safe low-voltage components listed above (Bulb, Motor, Resistor+LED), NOT on ICs or active buzzers."
+      ]
+    },
+    {
+      "id": "project-19-touch-controlled-study-lamp",
+      "number": 19,
+      "title": "Touch-Controlled Study Lamp",
+      "shortDescription": "Create a touch-controlled lighting demonstration.",
+      "difficulty": "Advanced",
+      "estimatedTime": "35 mins",
+      "categories": ["Advanced", "LED Projects", "Sensor Projects"],
+      "imageType": "proj-study-lamp",
+      "overview": "Upgrade the touch-controlled light into a higher-brightness study lamp stage where a verified Touch Sensor Chip drives a verified NPN transistor switch powering multiple illumination LEDs.",
+      "objective": "Design a two-stage sensor + transistor power driver circuit that keeps current stress off the touch IC.",
+      "requiredComponents": [
+        "Touch Sensor Chip",
+        "BC754 Transistor",
+        "White LED",
+        "1kΩ Resistor",
+        "Mini Breadboard",
+        "Double 3V Cell Holder",
+        "1.5V Battery Cells (2x)",
+        "Jumper Wires (Male-to-Female)",
+        "Jumper Wires (Male-to-Male)"
+      ],
+      "additionalComponents": [
+        "1x 220Ω or 330Ω resistor (recommended for brighter White LED illumination than 1kΩ), optional 2nd White LED + resistor, and optional extra 1.5V cell (4.5V total) if brighter study lighting is desired. Verify Touch IC and BC754 markings physically first!"
+      ],
+      "diagramType": "proj-study-lamp",
+      "connectionExplanation": "Verified Touch Sensor Chip OUT drives the verified Transistor Base through a 1kΩ Base resistor. The Transistor Collector-Emitter path switches the White LED + limiting resistor branch cleanly to GND.",
+      "steps": [
+        "Verify physical markings and pinouts on BOTH your Touch Sensor Chip and BC754 Transistor.",
+        "Wire Touch Sensor VCC/GND to the breadboard power rails.",
+        "Connect Touch OUT -> 1kΩ Base resistor -> verified Transistor Base.",
+        "Connect +3V (or +4.5V) -> limiting resistor (220Ω–330Ω or 1kΩ) -> White LED Anode (+) -> Cathode (-) -> verified Collector, and verified Emitter -> GND.",
+        "Touch the sensor pad to illuminate your study lamp."
+      ],
+      "workingPrinciple": "Separating the sensitive capacitive touch logic from the LED load current via a transistor switch prevents voltage droop on the touch IC and lets you scale up LED brightness safely.",
+      "expectedOutput": "A gentle finger touch cleanly activates the transistor-driven White LED study lamp.",
+      "commonMistakes": [
+        "Omitting the Base resistor or wiring unverified transistor/touch pins."
+      ],
+      "safetyPrecautions": [
+        "Verify both semiconductor markings before powering and stay within low-voltage DC battery limits."
+      ]
+    },
+    {
+      "id": "project-20-multi-function-electronics-demonstration-board",
+      "number": 20,
+      "title": "Multi-Function Electronics Demonstration Board",
+      "shortDescription": "Combine multiple educational circuits into one demonstration board.",
+      "difficulty": "Advanced",
+      "estimatedTime": "45 mins",
+      "categories": ["Advanced", "LED Projects", "Sensor Projects", "Motor Projects", "Electromagnet Projects"],
+      "imageType": "proj-demo-board",
+      "overview": "Integrate four classic sub-circuits—(1) Switched Status LED, (2) LDR Day/Night Sensor, (3) 130 DC Fan Stage, and (4) Brief-Pulse Electromagnet Station—onto one organized educational science-fair demonstration board.",
+      "objective": "Practice modular circuit layout, shared power distribution with master switching, and clear documentation for an all-in-one showcase.",
+      "requiredComponents": [
+        "Mini Breadboard",
+        "Double 3V Cell Holder",
+        "Single 1.5V Cell Holder",
+        "1.5V Battery Cells (3x total)",
+        "Rocker Switch",
+        "Red LED",
+        "Green LED",
+        "1kΩ Resistor",
+        "LDR Light Sensor",
+        "130 DC Motor",
+        "4-Blade Fan",
+        "Iron Nail",
+        "Copper Wire",
+        "Paperclips",
+        "Jumper Wires (Male-to-Male)",
+        "10cm Hookup Wires",
+        "Alligator Clips"
+      ],
+      "additionalComponents": [
+        "A sturdy cardboard/foam display base board, 1–2 extra Rocker Switches or pushbuttons (to independently toggle Fan and Electromagnet zones), and 1 extra 1kΩ resistor for simultaneous LED stations."
+      ],
+      "diagramType": "proj-demo-board",
+      "connectionExplanation": "Distribute +3V through a master Rocker Switch onto the Mini Breadboard for the LED Status Zone and LDR Light Sensor Zone, plus a parallel branch for the 130 DC Fan. Keep the Electromagnet Nail Coil on its own separate Single 1.5V Cell Holder + momentary/toggle pulse lead so heavy coil current does not brown out the 3V sensor/LED bus!",
+      "steps": [
+        "Mount the Mini Breadboard, 130 DC Motor stand, and Iron Nail holder onto a labelled cardboard demonstration board.",
+        "Zone 1 (Power & Status): Wire Double 3V Holder -> Master Rocker Switch -> 1kΩ Resistor + Red LED.",
+        "Zone 2 (Light Sensor): Wire parallel 1kΩ + LDR + Green LED branch on the breadboard.",
+        "Zone 3 (Cooling Fan): Wire parallel branch from switched +3V through a secondary switch/clip to the 130 DC Motor + 4-Blade Fan.",
+        "Zone 4 (Electromagnet): Mount the coiled Iron Nail separately with the Single 1.5V Cell Holder and alligator pulse clip beside a tray of Paperclips.",
+        "Test each zone one by one and label every terminal neatly for science-fair visitors."
+      ],
+      "workingPrinciple": "Real-world electronics systems isolate high-current inductive loads (motors and coils) from low-current indicator and sensor buses so voltage dips do not interfere with logic/LEDs.",
+      "expectedOutput": "Each station demonstrates a core principle—current limiting, photo-sensing, motor airflow, and electromagnetism—cleanly on one board.",
+      "commonMistakes": [
+        "Running the electromagnet coil from the same 3V bus as LEDs/sensors—the near-short coil pulls bus voltage down and heats up rapidly."
+      ],
+      "safetyPrecautions": [
+        "Keep the electromagnet on brief 5-second manual pulses only.",
+        "Keep fingers clear of the spinning 4-Blade Fan.",
+        "Use battery power only—never mains voltage."
+      ]
+    }
+  ]
+}
+

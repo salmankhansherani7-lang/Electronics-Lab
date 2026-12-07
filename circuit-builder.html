@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Own Circuit — ELECTRONICS LAB</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/circuit-builder.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Electronics Lab Home">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="7" width="10" height="10" rx="2" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+            <circle cx="12" cy="12" r="2" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="brand-text">ELECTRONICS LAB</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="circuit-builder.html" class="active">Circuit Builder</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-search-wrap">
+        <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="global-search-input" class="nav-search-input" placeholder="Search components, projects..." autocomplete="off" aria-label="Global search" />
+        <button type="button" id="global-search-clear" class="nav-search-clear" aria-label="Clear search">✕</button>
+        <div id="global-search-results" class="search-results-dropdown"></div>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="cb-header">
+    <div class="container cb-header-inner">
+      <div>
+        <h1>BUILD YOUR OWN CIRCUIT</h1>
+        <p>Your Virtual Electronics Workbench</p>
+      </div>
+      <div style="font-size:0.86rem;color:var(--text-muted);max-width:460px;">
+        Drag or click components from the toolbox, connect blue terminals with colored wires, and press <strong>RUN CIRCUIT</strong>.
+        <a href="about.html#simulation-model" style="font-weight:700;">Simulation Model Docs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Simulation & File Toolbar -->
+  <div class="cb-sim-toolbar" role="toolbar" aria-label="Circuit builder actions">
+    <button type="button" class="cb-btn cb-btn-run" id="btn-run">▶ RUN CIRCUIT</button>
+    <button type="button" class="cb-btn cb-btn-stop" id="btn-stop" disabled>■ STOP CIRCUIT</button>
+    <span class="cb-toolbar-sep"></span>
+    <button type="button" class="cb-btn" id="btn-undo" disabled>↶ UNDO</button>
+    <button type="button" class="cb-btn" id="btn-redo" disabled>↷ REDO</button>
+    <button type="button" class="cb-btn" id="btn-clear">🗑 CLEAR CANVAS</button>
+    <span class="cb-toolbar-sep"></span>
+    <button type="button" class="cb-btn cb-btn-primary" id="btn-save">💾 SAVE CIRCUIT</button>
+    <button type="button" class="cb-btn" id="btn-load">📂 LOAD CIRCUIT</button>
+    <button type="button" class="cb-btn" id="btn-export-png">🖼 EXPORT AS PNG</button>
+    <span class="cb-toolbar-sep"></span>
+    <button type="button" class="cb-btn" id="btn-zoom-in">＋ ZOOM IN</button>
+    <button type="button" class="cb-btn" id="btn-zoom-out">－ ZOOM OUT</button>
+  </div>
+
+  <!-- 3-Part Workbench Layout -->
+  <main class="cb-workbench">
+    <!-- LEFT PANEL: Component Toolbox -->
+    <aside class="cb-toolbox" aria-label="Component Toolbox">
+      <div class="cb-panel-title">
+        <span>Component Toolbox</span>
+      </div>
+      <input type="search" id="cb-toolbox-search" class="cb-toolbox-search" placeholder="Filter toolbox parts..." aria-label="Filter component toolbox" />
+      <div id="cb-toolbox-groups"></div>
+    </aside>
+
+    <!-- CENTRE PANEL: Interactive Circuit Workspace -->
+    <section class="cb-canvas-wrap" aria-label="Interactive Circuit Workspace">
+      <div class="cb-canvas-banner">
+        <div class="cb-wire-color-bar" id="cb-wire-color-bar"></div>
+        <span>Click terminal → click second terminal to wire • Drag empty canvas to pan • Wheel to zoom</span>
+      </div>
+
+      <div class="cb-svg-stage" id="cb-svg-stage">
+        <svg id="circuit-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="cb-grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf3fc" stroke-width="1"/>
+            </pattern>
+            <pattern id="cb-grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+              <rect width="100" height="100" fill="url(#cb-grid-minor)"/>
+              <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#d5e4fa" stroke-width="1.2"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#cb-grid-major)" />
+          <g id="cb-viewport">
+            <g id="cb-wires-layer"></g>
+            <g id="cb-wire-preview-layer"></g>
+            <g id="cb-components-layer"></g>
+          </g>
+        </svg>
+
+        <div class="cb-zoom-pill" id="cb-zoom-pill">Zoom: 100%</div>
+        <div class="cb-hint-pill">Press Delete to remove selected • Esc cancels wire</div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Selected Component Properties & Simulation Information -->
+    <aside class="cb-inspector" aria-label="Component Properties and Circuit Information">
+      <div class="cb-box">
+        <div class="cb-panel-title">Selected Properties</div>
+        <div id="cb-properties-body"></div>
+      </div>
+
+      <div class="cb-box blue">
+        <div class="cb-panel-title">Circuit Simulation Status</div>
+        <ul class="cb-status-list" id="cb-simulation-status"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Save / Load Modal -->
+  <div class="cb-modal-backdrop" id="cb-modal-backdrop">
+    <div class="cb-modal" id="cb-modal-content" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="data/fallback-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/circuit-builder.js"></script>
+</body>
+</html>
+

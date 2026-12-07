@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Safety Standards — ELECTRONICS LAB</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Electronics Lab Home">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="7" width="10" height="10" rx="2" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+            <circle cx="12" cy="12" r="2" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="brand-text">ELECTRONICS LAB</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="circuit-builder.html">Circuit Builder</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-search-wrap">
+        <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="global-search-input" class="nav-search-input" placeholder="Search components, projects..." autocomplete="off" aria-label="Global search" />
+        <button type="button" id="global-search-clear" class="nav-search-clear" aria-label="Clear search">✕</button>
+        <div id="global-search-results" class="search-results-dropdown"></div>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:44px 0;">
+    <div class="container">
+      <span class="hero-eyebrow">About This Platform</span>
+      <h1 style="font-size:clamp(2rem,3.6vw,2.7rem);">About ELECTRONICS LAB</h1>
+      <p class="hero-desc" style="max-width:760px;margin-bottom:0;">
+        ELECTRONICS LAB is built for beginners, students, and hobbyists learning practical DC electronics with real component accuracy, clear safety rules, and an honest interactive circuit workbench.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:28px;">
+      <div class="card">
+        <h2>Electronics Accuracy &amp; Safety Rules</h2>
+        <ul>
+          <li><strong>Verify Transistor &amp; Touch Chip Markings First:</strong> Never assume a transistor labeled "BC754" is a BC547, and never assume an unlabeled Touch Sensor Chip is a TTP223. Always inspect the physical etched marking and PCB silkscreen (VCC, GND, OUT) before connecting power.</li>
+          <li><strong>LED Polarity &amp; Current Limiting:</strong> LEDs conduct from Anode (+) to Cathode (-). Always wire a current-limiting resistor (such as 1kΩ) in series when powering LEDs from 3V or higher.</li>
+          <li><strong>Match Voltages to Ratings:</strong> A 1.5V DC Bulb belongs on a Single 1.5V Cell Holder (3V can burn out its filament). Always check your 130 DC motor label before applying higher voltages.</li>
+          <li><strong>Active vs Passive Piezo Buzzers:</strong> Active buzzers contain an internal oscillator and beep on DC when polarity is right; passive buzzers only click on DC and require an oscillating square-wave signal.</li>
+          <li><strong>Electromagnet Coil Heating &amp; Shorts:</strong> Use insulated (enamelled) copper wire around an iron nail—scraping enamel off only the two wire tips. Coils draw heavy current and get hot rapidly, so pulse power for only a few seconds at a time.</li>
+          <li><strong>Zero Mains Electricity:</strong> Every experiment uses safe low-voltage DC batteries only. Never connect kit components to household wall outlets.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="simulation-model" style="background:var(--bg-subtle);border-color:var(--border-blue);">
+        <h2>Virtual Circuit Builder Simulation Model</h2>
+        <p>Our Circuit Builder simulation engine does not fake measurements. Here is exactly how it evaluates circuits:</p>
+        <ul>
+          <li><strong>Netlist &amp; Breadboard Buses:</strong> Uses Union-Find over user wires and Mini Breadboard 5-hole vertical strips.</li>
+          <li><strong>DC Nodal Analysis:</strong> Solves node voltages and branch currents via Gaussian elimination on a conductance matrix, with source internal resistances (0.5 Ω for 1.5V, 1.0 Ω for 3.0V) to detect short circuits cleanly.</li>
+          <li><strong>LED Piecewise Diode Model:</strong> Iterative solver checking forward voltage thresholds (Red ~2.0V, Green ~2.2V, White ~3.0V), reverse bias, and overcurrent (&gt;25 mA).</li>
+          <li><strong>Photoresistor (LDR):</strong> Maps simulated light slider (0–100%) exponentially between ~100 kΩ (dark) and ~400 Ω (bright light).</li>
+          <li><strong>Labeled Visual Demonstrations:</strong> Magnetic attraction (Iron Nail + Copper Coil + Paperclips) and verified-pin mode for the BC754 Transistor and Touch Sensor Chip are explicitly labeled as <em>Visual Demonstrations</em> because physical behavior depends on coil geometry and verified IC markings.</li>
+        </ul>
+        <div style="margin-top:16px;">
+          <a href="circuit-builder.html" class="btn btn-primary btn-sm">Launch Virtual Circuit Builder →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© 2026 ELECTRONICS LAB — Educational Electronics Platform</span>
+      <span><a href="index.html">Home</a> • <a href="components.html">Components</a> • <a href="projects.html">Projects</a></span>
+    </div>
+  </footer>
+
+  <script src="data/fallback-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
